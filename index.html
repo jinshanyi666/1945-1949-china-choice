@@ -1,0 +1,3130 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1945-1949：中国的抉择</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 基础风格和变量 */
+        :root {
+            --paper-color: #C8B593;
+            --ink-color: #3A2A1D;
+            --accent-color: #8B2635;
+        }
+
+        /* 渐入动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scrollIn {
+            from {
+                opacity: 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+            }
+            to {
+                opacity: 1;
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+        }
+
+        /* 页面过渡动画 */
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOutPage {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* 页面过渡动画增强 */
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeOutPage {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+        }
+
+        /* 增强的事件过渡动画 */
+        @keyframes eventFadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes eventFadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes eventFadeOutLeft {
+            from {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(50px) scale(0.98);
+            }
+        }
+
+        @keyframes eventFadeOutRight {
+            from {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-50px) scale(0.98);
+            }
+        }
+
+        /* 为不同元素添加渐入效果 */
+        .role-card {
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .role-card:nth-child(1) { animation-delay: 0.1s; }
+        .role-card:nth-child(2) { animation-delay: 0.2s; }
+        .role-card:nth-child(3) { animation-delay: 0.3s; }
+        .role-card:nth-child(4) { animation-delay: 0.4s; }
+        .role-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .event-container {
+            animation: scrollIn 1s ease-out forwards;
+        }
+
+        .option {
+            animation: fadeInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .ending-page {
+            animation: scrollIn 1s ease-out forwards;
+        }
+
+        /* 为选项添加交错动画 */
+        .option:nth-child(1) { animation-delay: 0.2s; }
+        .option:nth-child(2) { animation-delay: 0.4s; }
+        .option:nth-child(3) { animation-delay: 0.6s; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--paper-color);
+            background-image: 
+                /* 纸张纤维纹理 */
+                repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                /* 旧报纸斑驳感 */
+                radial-gradient(rgba(139, 38, 53, 0.08) 1px, transparent 1px),
+                radial-gradient(rgba(107, 76, 54, 0.05) 2px, transparent 2px),
+                /* 主色调渐变 */
+                linear-gradient(135deg, rgba(139, 38, 53, 0.05) 0%, rgba(200, 181, 147, 0.1) 100%),
+                /* 背景装饰元素 */
+                radial-gradient(circle at 20% 50%, rgba(139, 38, 53, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 38, 53, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(107, 76, 54, 0.08) 0%, transparent 50%);
+            background-size: 3px 3px, 3px 3px, 50px 50px, 80px 80px, cover, cover, cover, cover;
+            background-blend-mode: normal, normal, normal, normal, normal, overlay, overlay, overlay;
+            color: var(--ink-color);
+            font-family: 'FangSong', 'Noto Serif SC', serif;
+            line-height: 1.8;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 页面边缘折痕和泛黄效果 */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* 左上角折痕 */
+        body::before {
+            top: 0;
+            left: 0;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, transparent 50px, rgba(139, 38, 53, 0.05) 50px, rgba(139, 38, 53, 0.1) 51px, transparent 51px);
+            box-shadow: -5px -5px 15px rgba(139, 38, 53, 0.1);
+            transform-origin: top left;
+            transform: rotate(-5deg);
+        }
+
+        /* 右下角折痕 */
+        body::after {
+            bottom: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(-135deg, transparent 40px, rgba(139, 38, 53, 0.05) 40px, rgba(139, 38, 53, 0.1) 41px, transparent 41px);
+            box-shadow: 5px 5px 15px rgba(139, 38, 53, 0.1);
+            transform-origin: bottom right;
+            transform: rotate(-5deg);
+        }
+
+        /* 页面四角泛黄效果 */
+        .page-corner-yellowing {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.3;
+        }
+
+        /* 左上角泛黄 */
+        .page-corner-yellowing.top-left {
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at top left, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+        }
+
+        /* 右上角泛黄 */
+        .page-corner-yellowing.top-right {
+            top: 0;
+            right: 0;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle at top right, rgba(255, 215, 0, 0.25) 0%, transparent 70%);
+        }
+
+        /* 左下角泛黄 */
+        .page-corner-yellowing.bottom-left {
+            bottom: 0;
+            left: 0;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.25) 0%, transparent 70%);
+        }
+
+        /* 右下角泛黄 */
+        .page-corner-yellowing.bottom-right {
+            bottom: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+        }
+
+
+
+        /* 水印 */
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: rgba(60, 42, 31, 0.1);
+            font-family: 'SongTi', 'Noto Serif SC', serif;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 1949年教育标语片段 */
+        .educational-slogan {
+            position: fixed;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            font-family: 'FangSong', 'Noto Serif SC', serif;
+            font-size: 18px;
+            color: rgba(139, 38, 53, 0.25);
+            z-index: 1;
+            pointer-events: none;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        /* 左侧标语 */
+        .slogan-left {
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        /* 右侧标语 */
+        .slogan-right {
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        /* 顶部标语 */
+        .slogan-top {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            writing-mode: horizontal-tb;
+            text-orientation: initial;
+            font-size: 16px;
+            color: rgba(139, 38, 53, 0.3);
+        }
+
+        /* 标题风格 */
+        h1, h2, h3 {
+            font-family: 'SongTi', 'Noto Serif SC', serif;
+            color: var(--ink-color);
+            margin-bottom: 20px;
+            filter: sepia(20%) opacity(0.95); /* 添加褪色效果 */
+        }
+
+        h1 {
+            font-size: 36px;
+            text-align: center;
+            border-bottom: 2px solid var(--ink-color);
+            padding-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-top: 30px;
+        }
+
+        h3 {
+            font-size: 22px;
+            margin-top: 25px;
+        }
+
+        /* 角色选择页面 */
+        .role-selection {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .role-selection.active {
+            display: block;
+            animation: fadeInPage 0.8s ease-out forwards;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .role-card {
+            background: 
+                repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                rgba(200, 181, 147, 0.8);
+            background-blend-mode: overlay;
+            border: 2px solid var(--ink-color);
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            backdrop-filter: blur(8px);
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 38, 53, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .role-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(139, 38, 53, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .role-card:hover {
+            transform: translateY(-10px) scale(1.03) rotateX(2deg) rotateY(2deg);
+            border-color: var(--accent-color);
+            box-shadow: 0 12px 30px rgba(139, 38, 53, 0.25), 0 0 0 1px rgba(139, 38, 53, 0.1);
+        }
+
+        .role-card:hover::before {
+            left: 100%;
+        }
+
+        .role-card:hover::after {
+            opacity: 1;
+        }
+
+        .role-card.selected {
+            border-color: #FFD700;
+            background-color: rgba(139, 38, 53, 0.1);
+            box-shadow: 0 12px 30px rgba(139, 38, 53, 0.3), 0 0 0 3px rgba(255, 215, 0, 0.4), inset 0 0 30px rgba(255, 215, 0, 0.1);
+            transform: translateY(-5px) scale(1.01);
+            animation: roleCardSelected 0.6s ease-out;
+        }
+
+        .role-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 28px;
+            color: #FFD700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7), 0 0 30px rgba(255, 215, 0, 0.4);
+            animation: checkmarkPulse 0.6s ease-out;
+        }
+
+        @keyframes roleCardSelected {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 35px rgba(139, 38, 53, 0.4), 0 0 0 4px rgba(255, 215, 0, 0.6);
+            }
+            100% {
+                transform: scale(1.01) translateY(-5px);
+                box-shadow: 0 12px 30px rgba(139, 38, 53, 0.3), 0 0 0 3px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        @keyframes checkmarkPulse {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* 波动圆球动画 */
+        @keyframes waveSphere {
+            0% {
+                transform: scale(1) translate(0, 0);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.1) translate(5px, 5px);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1) translate(0, 0);
+                opacity: 0.3;
+            }
+        }
+
+        /* 中心扩散动画 */
+        @keyframes spreadFromCenter {
+            0% {
+                clip-path: circle(50% at center);
+                opacity: 1;
+            }
+            100% {
+                clip-path: circle(150% at center);
+                opacity: 0;
+            }
+        }
+
+        .role-svg-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(31, 58, 95, 0.05), rgba(215, 197, 164, 0.1));
+            border-radius: 50%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-svg-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(31, 58, 95, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .role-card:hover .role-svg-container {
+            transform: scale(1.2) translateY(-5px);
+            background: linear-gradient(135deg, rgba(31, 58, 95, 0.15), rgba(215, 197, 164, 0.25));
+            box-shadow: 0 8px 20px rgba(31, 58, 95, 0.2);
+        }
+
+        .role-card:hover .role-svg-container::before {
+            opacity: 1;
+        }
+
+        .role-svg {
+            width: 60px;
+            height: 60px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .role-card:hover .role-svg {
+            transform: scale(1.3) rotateY(5deg);
+            filter: drop-shadow(0 6px 12px rgba(31, 58, 95, 0.4));
+        }
+
+        .role-card.selected .role-svg {
+            filter: drop-shadow(0 6px 15px rgba(255, 215, 0, 0.5));
+            transform: scale(1.15);
+        }
+
+        .role-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--ink-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            position: relative;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .role-card:hover .role-name {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+            text-shadow: 0 3px 6px rgba(31, 58, 95, 0.3);
+        }
+
+        .role-description {
+            font-size: 14px;
+            color: rgba(60, 42, 31, 0.8);
+            line-height: 1.5;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .role-card:hover .role-description {
+            color: rgba(60, 42, 31, 1);
+            transform: translateY(-2px);
+        }
+
+        /* 历史事件页面 */
+        .history-events {
+            display: none;
+            position: relative;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .history-events.active {
+            display: block;
+            animation: fadeInPage 0.8s ease-out forwards;
+        }
+
+        /* 进度条样式 */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(31, 58, 95, 0.1);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(31, 58, 95, 0.5);
+        }
+
+        /* 时间线导航 */
+        .timeline-nav {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            width: 80px;
+        }
+
+        .timeline-container {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent-color);
+            box-shadow: 0 0 10px rgba(139, 38, 53, 0.3);
+        }
+
+        .timeline-node {
+            position: relative;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-node-dot {
+            position: absolute;
+            left: -23px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--paper-color);
+            border: 2px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-node:hover .timeline-node-dot {
+            transform: scale(1.3);
+            background: var(--accent-color);
+        }
+
+        .timeline-node.active .timeline-node-dot {
+            transform: scale(1.5);
+            background: var(--accent-color);
+        }
+
+        .timeline-node-date {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .timeline-node-title {
+            font-size: 10px;
+            color: var(--ink-color);
+            opacity: 0.8;
+            line-height: 1.2;
+        }
+
+        .timeline-node.active .timeline-node-title {
+            opacity: 1;
+            font-weight: bold;
+        }
+
+        /* 时间线响应式设计 */
+        @media (max-width: 768px) {
+            .timeline-nav {
+                display: none;
+            }
+        }
+
+        /* 文本重点词强调样式 */
+        .keyword-event {
+            font-weight: bold;
+            color: var(--accent-color);
+            text-shadow: 0 0 2px rgba(139, 38, 53, 0.3);
+        }
+
+        .keyword-figure {
+            font-weight: bold;
+            background-color: rgba(139, 38, 53, 0.1);
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .keyword-term {
+            font-weight: bold;
+            color: var(--ink-color);
+        }
+
+        .keyword-time {
+            font-weight: bold;
+            font-style: italic;
+            color: #6B4C36;
+        }
+
+        .keyword-organization {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .keyword-location {
+            font-weight: bold;
+            color: #2D6A4F;
+        }
+
+        /* 老文件样式装饰边框 */
+        .event-container {
+            margin-bottom: 60px;
+            position: relative;
+            padding: 20px;
+            background: 
+                repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                rgba(200, 181, 147, 0.6);
+            background-blend-mode: overlay;
+            box-shadow: 0 8px 32px rgba(139, 38, 53, 0.1),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            /* 双层边框模拟老文件 */
+            border: 2px solid #6B4C36;
+            outline: 1px solid rgba(0, 0, 0, 0.1);
+            outline-offset: -4px;
+        }
+
+        /* 老文件折痕效果 */
+        .event-container::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: 0;
+            width: 80px;
+            height: 3px;
+            background: rgba(0, 0, 0, 0.1);
+            transform-origin: right;
+            transform: rotate(-5deg);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        /* 老文件装饰角 - 模拟文件装订孔 */
+        .event-container::after {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 30px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--paper-color);
+            border: 1px solid #6B4C36;
+            box-shadow: 
+                0 30px 0 var(--paper-color),
+                0 30px 0 1px #6B4C36,
+                0 60px 0 var(--paper-color),
+                0 60px 0 1px #6B4C36;
+        }
+
+        .event-header {
+            background: 
+                repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                rgba(139, 38, 53, 0.1);
+            background-blend-mode: overlay;
+            padding: 15px;
+            border-left: 4px solid var(--accent-color);
+            margin-bottom: 20px;
+            backdrop-filter: blur(6px);
+        }
+
+        .event-date {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .event-title {
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3),
+                         0 0 10px rgba(31, 58, 95, 0.5);
+            animation: titleGlow 2s ease-in-out infinite alternate;
+            position: relative;
+            display: inline-block;
+            padding: 0 15px;
+        }
+
+        /* 重要事件标题的额外强调效果 */
+        .event-title.important {
+            font-size: 36px;
+            font-weight: bold;
+            text-shadow: none;
+            animation: none;
+            position: relative;
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 24px;
+            border-radius: 8px;
+            background: transparent;
+            background-blend-mode: normal;
+            border: none;
+            box-shadow: none;
+            transition: all 0.3s ease;
+        }
+        
+        .event-title.important:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* 为标题添加装饰元素 */
+        .event-title::before,
+        .event-title::after {
+            content: "❖";
+            color: var(--accent-color);
+            opacity: 0.7;
+            position: absolute;
+            font-size: 20px;
+        }
+
+        .event-title::before {
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .event-title::after {
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* 移除重要标题的装饰元素 */
+        .event-title.important::before,
+        .event-title.important::after {
+            content: "";
+        }
+
+        .event-content {
+            margin-bottom: 30px;
+        }
+
+        /* 选项风格 */
+        .options-container {
+            margin-top: 40px;
+            position: relative;
+            padding: 20px;
+            background: 
+                repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                rgba(139, 38, 53, 0.08);
+            background-blend-mode: overlay;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent-color);
+            box-shadow: 0 4px 20px rgba(139, 38, 53, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* 选项容器装饰元素 */
+        .options-container::before {
+            content: '你的选择';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--paper-color);
+            color: var(--accent-color);
+            font-size: 14px;
+            font-weight: bold;
+            padding: 0 10px;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(139, 38, 53, 0.1);
+        }
+
+        /* 印章式按钮效果 */
+        .option {
+            background: 
+                /* 印章纹理 */
+                radial-gradient(circle at 20% 20%, rgba(139, 38, 53, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 38, 53, 0.05) 0%, transparent 50%),
+                /* 纸张纹理 */
+                repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                /* 底色 */
+                rgba(255, 255, 255, 0.5);
+            background-blend-mode: normal, normal, overlay, overlay;
+            border: 2px solid #6B4C36;
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        /* 印章式纹理 - 模拟印章边框 */
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(139, 38, 53, 0.1);
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 印章式纹理 - 模拟印章内部纹理 */
+        .option::after {
+            content: '教育部';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-5deg);
+            font-family: 'FangSong', 'Noto Serif SC', serif;
+            font-size: 60px;
+            color: rgba(139, 38, 53, 0.05);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .option:hover::after {
+            opacity: 1;
+        }
+
+        .option:hover {
+            /* 修改背景而不覆盖多重纹理 */
+            background: 
+                /* 印章纹理 */
+                radial-gradient(circle at 20% 20%, rgba(139, 38, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 38, 53, 0.1) 0%, transparent 50%),
+                /* 纸张纹理 */
+                repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 1px, transparent 1px, transparent 3px),
+                /* 底色 */
+                rgba(139, 38, 53, 0.1);
+            background-blend-mode: normal, normal, overlay, overlay;
+            border-color: var(--accent-color);
+            transform: translateX(8px) translateY(-2px) rotateX(1deg) rotateY(1deg);
+            box-shadow: 0 6px 16px rgba(139, 38, 53, 0.3), 0 0 0 1px rgba(139, 38, 53, 0.1);
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option:hover::after {
+            opacity: 1;
+        }
+
+        .option:active {
+            transform: translateX(4px) scale(0.99) rotateX(0.5deg) rotateY(0.5deg);
+            box-shadow: 0 2px 8px rgba(139, 38, 53, 0.2);
+            transition: all 0.1s ease;
+        }
+
+        .option.selected {
+            background-color: rgba(139, 38, 53, 0.2);
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 20px rgba(139, 38, 53, 0.4), 0 0 0 3px rgba(139, 38, 53, 0.3);
+            transform: translateX(5px) scale(1.01);
+            animation: optionSelected 0.6s ease-out;
+        }
+
+        .option.selected::after {
+            content: '→';
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 32px;
+            color: var(--accent-color);
+            font-weight: bold;
+            z-index: 2;
+            animation: arrowPulse 1.2s ease-in-out infinite;
+            text-shadow: 0 0 15px rgba(139, 38, 53, 0.7), 0 0 30px rgba(139, 38, 53, 0.4);
+        }
+
+        @keyframes optionSelected {
+            0% {
+                transform: scale(0.98);
+                box-shadow: 0 2px 8px rgba(139, 38, 53, 0.2);
+            }
+            50% {
+                transform: scale(1.03) translateX(10px);
+                box-shadow: 0 12px 24px rgba(139, 38, 53, 0.5);
+            }
+            100% {
+                transform: scale(1.01) translateX(5px);
+                box-shadow: 0 8px 20px rgba(139, 38, 53, 0.4), 0 0 0 3px rgba(139, 38, 53, 0.3);
+            }
+        }
+
+        @keyframes arrowPulse {
+            0%, 100% {
+                opacity: 0.7;
+                transform: translateY(-50%) scale(1);
+                text-shadow: 0 0 15px rgba(139, 38, 53, 0.7), 0 0 30px rgba(139, 38, 53, 0.4);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-50%) scale(1.4);
+                text-shadow: 0 0 25px rgba(139, 38, 53, 0.9), 0 0 50px rgba(139, 38, 53, 0.6), 0 0 75px rgba(139, 38, 53, 0.3);
+            }
+        }
+
+        .option-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .option:hover .option-text {
+            color: var(--accent-color);
+            transform: translateX(5px);
+            text-shadow: 0 2px 6px rgba(139, 38, 53, 0.3);
+        }
+
+        .option.selected .option-text {
+            color: var(--accent-color);
+            text-shadow: 0 2px 8px rgba(139, 38, 53, 0.5);
+        }
+
+        .option-result {
+            font-size: 14px;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .option-result-hidden {
+            display: none;
+        }
+        
+        /* 全屏结果显示 */
+        .fullscreen-result-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--paper-color);
+            padding: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        /* 波动圆球背景 */
+        .fullscreen-result-container::before {
+            content: '';
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(139, 38, 53, 0.2) 0%, transparent 70%);
+            animation: waveSphere 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        /* 折角对半分布局容器 */
+        .dual-column-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            position: relative;
+        }
+
+        /* 你的路径 - 上部分 */
+        .your-path-section {
+            padding: 50px 60px 60px 40px;
+            background-color: rgba(255, 255, 255, 0.9);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            /* 上部分折角效果 */
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), 0% 100%);
+        }
+
+        /* 真实路径 - 下部分 */
+        .real-path-section {
+            padding: 50px 40px 60px 60px;
+            background-color: rgba(245, 240, 230, 0.9);
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-end;
+            /* 下部分折角效果 */
+            clip-path: polygon(0 30px, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        .fullscreen-result-title {
+            font-size: 28px;
+            margin-bottom: 25px;
+            margin-top: 0;
+            color: var(--accent-color);
+            width: 100%;
+            max-width: 100%;
+            letter-spacing: 1px;
+        }
+        
+        .fullscreen-result-text {
+            font-size: 18px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            width: 100%;
+            max-width: 100%;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            hyphens: auto;
+            letter-spacing: 0.5px;
+            padding-right: 0;
+            padding-left: 0;
+            white-space: normal;
+            overflow-y: visible;
+            text-overflow: clip;
+        }
+        
+        .next-result-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'FangSong', 'Noto Serif SC', serif;
+        }
+        
+        .next-result-btn:hover {
+            background-color: #162c48;
+        }
+
+        /* 报纸按钮样式 */
+        .newspaper-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: none;
+            border: none;
+            font-size: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .newspaper-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* 扩散消失效果 */
+        .spreading {
+            animation: spreadFromCenter 0.8s ease-in-out forwards;
+        }
+
+        .option-result-label {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* 结局页面 */
+        .ending-page {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            position: relative;
+        }
+
+        .ending-page.active {
+            display: block;
+            animation: fadeInPage 0.8s ease-out forwards;
+        }
+        
+        /* 结局页面动画增强 */
+        .ending-page::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(31, 58, 95, 0.05) 0%, transparent 70%);
+            z-index: -1;
+            opacity: 0;
+            animation: fadeInRadial 2s ease-out forwards 0.5s;
+        }
+        
+        /* 北大青年结局页面的背景样式 */
+        .ending-page.active.limingyuan-ending {
+            background: url('images/北京大学.jpg') center/cover no-repeat fixed;
+            background-color: transparent;
+        }
+        
+        .ending-page.active.limingyuan-ending .ending-content {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .ending-page.active.limingyuan-ending .references {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .ending-page.active.limingyuan-ending::before {
+            display: none !important;
+        }
+        
+        /* 历史事件板块的背景图片样式 */
+        .event-container.chongqing-talks {
+            background: url('images/重庆谈判.jpg') center/cover no-repeat fixed;
+            background-color: transparent;
+            background-blend-mode: normal;
+            backdrop-filter: none;
+            border: none;
+            outline: none;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .event-container.civil-war {
+            background: url('images/内战.png') center/cover no-repeat fixed;
+            background-color: transparent;
+            background-blend-mode: normal;
+            backdrop-filter: none;
+            border: none;
+            outline: none;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .event-container.strategic-battle {
+            background: url('images/战略决战.jpeg') center/cover no-repeat fixed;
+            background-color: transparent;
+            background-blend-mode: normal;
+            backdrop-filter: none;
+            border: none;
+            outline: none;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .event-container.new-china {
+            background: url('images/新中国成立.jpg') center/cover no-repeat fixed;
+            background-color: transparent;
+            background-blend-mode: normal;
+            backdrop-filter: none;
+            border: none;
+            outline: none;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        /* 北大青年角色的历史回响板块 */
+        .event-container.limingyuan-history {
+            background: url('images/北京大学.jpg') center/cover no-repeat fixed;
+            background-color: transparent;
+            background-blend-mode: normal;
+            backdrop-filter: none;
+            border: none;
+            outline: none;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        /* 隐藏带有背景图片的事件容器的装饰性伪元素 */
+        .event-container.chongqing-talks::before,
+        .event-container.chongqing-talks::after,
+        .event-container.civil-war::before,
+        .event-container.civil-war::after,
+        .event-container.strategic-battle::before,
+        .event-container.strategic-battle::after,
+        .event-container.new-china::before,
+        .event-container.new-china::after,
+        .event-container.limingyuan-history::before,
+        .event-container.limingyuan-history::after {
+            display: none !important;
+        }
+        
+        @keyframes fadeInRadial {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* 页面切换时的过渡类 */
+        .page-transitioning-out {
+            animation: fadeOutPage 0.8s ease-in forwards;
+        }
+
+        /* 增强的事件过渡类 */
+        .event-transition-left {
+            animation: eventFadeInLeft 0.8s ease-out forwards;
+        }
+
+        .event-transition-right {
+            animation: eventFadeInRight 0.8s ease-out forwards;
+        }
+
+        /* 事件淡出类 */
+        .event-fade-out {
+            animation: fadeOutPage 0.4s ease-in forwards;
+        }
+
+        /* 页面淡入类 */
+        .page-fade-in {
+            animation: fadeInPage 0.8s ease-out forwards;
+        }
+
+        /* 页面淡出类 */
+        .page-fade-out {
+            animation: fadeOutPage 0.8s ease-in forwards;
+        }
+
+        .ending-content {
+            margin-top: 40px;
+            font-size: 18px;
+            line-height: 2;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            background: linear-gradient(135deg, rgba(215, 197, 164, 0.3), rgba(31, 58, 95, 0.05));
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 32px rgba(31, 58, 95, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ending-content::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: endingShine 3s ease-in-out infinite;
+        }
+        
+        @keyframes endingShine {
+            0% {
+                left: -100%;
+            }
+            50% {
+                left: 100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .personalized-statement {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 30px 0;
+            text-align: center;
+            padding: 20px;
+            background: rgba(31, 58, 95, 0.05);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 5px;
+            position: relative;
+            animation: statementGlow 2s ease-in-out infinite alternate;
+            line-height: 1.6;
+            text-shadow: 0 2px 8px rgba(31, 58, 95, 0.3);
+        }
+        
+        @keyframes statementGlow {
+            from {
+                text-shadow: 0 2px 8px rgba(31, 58, 95, 0.3);
+            }
+            to {
+                text-shadow: 0 2px 12px rgba(31, 58, 95, 0.5);
+            }
+        }
+
+        .references {
+            margin-top: 60px;
+            text-align: left;
+            font-size: 14px;
+            border-top: 1px solid var(--ink-color);
+            padding-top: 20px;
+            padding: 25px;
+            background: rgba(215, 197, 164, 0.2);
+            border-radius: 8px;
+            border: 1px solid rgba(31, 58, 95, 0.1);
+            box-shadow: 0 4px 16px rgba(31, 58, 95, 0.08);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .references h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            font-size: 20px;
+        }
+        
+        #references-list {
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+        
+        #references-list li {
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: rgba(60, 42, 31, 0.9);
+            transition: all 0.3s ease;
+        }
+        
+        #references-list li:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        /* 导航和控制按钮 */
+        .nav-buttons {
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        /* 历史事件页面的导航按钮 */
+        .history-nav-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            margin: 0;
+            z-index: 101;
+        }
+        
+        /* 移动端导航按钮位置优化 */
+        @media (max-width: 768px) {
+            .history-nav-buttons {
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            font-family: 'FangSong', 'Noto Serif SC', serif;
+        }
+
+        .btn:hover {
+            background-color: #162c48;
+        }
+
+        .btn-secondary {
+            background-color: var(--paper-color);
+            color: var(--ink-color);
+            border: 2px solid var(--ink-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(31, 58, 95, 0.1);
+        }
+
+        /* 音乐控制按钮样式 */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(139, 38, 53, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(139, 38, 53, 0.6);
+        }
+
+        .music-control.music-paused {
+            background-color: var(--ink-color);
+        }
+
+        /* 波浪动画 */
+        .wave {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 20px;
+            gap: 3px;
+        }
+
+        .wave span {
+            display: block;
+            width: 3px;
+            height: 15px;
+            background-color: white;
+            border-radius: 2px;
+            animation: waveAnimation 1.5s ease-in-out infinite;
+        }
+
+        .wave span:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .wave span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .wave span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .wave span:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .wave span:nth-child(5) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes waveAnimation {
+            0%, 100% {
+                transform: scaleY(0.4);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        /* 暂停状态下的波浪 */
+        .music-paused .wave span {
+            animation: none;
+            transform: scaleY(1) !important;
+            opacity: 0.5;
+        }
+
+        /* 暂停状态下的中间线条 */
+        .music-paused .wave::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            background-color: white;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: var(--paper-color);
+            margin: 15% auto;
+            padding: 30px;
+            border: 2px solid var(--ink-color);
+            width: 80%;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                font-size: 16px;
+                line-height: 2.0; /* 增加移动端字体行高 */
+                overflow-x: hidden; /* 防止横向溢出 */
+            }
+
+            h1 {
+                font-size: 28px;
+                margin-top: 10px;
+                padding-bottom: 5px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+            
+            /* 重要事件标题在移动端的优化 */
+            .event-title.important {
+                font-size: 26px;
+                padding: 8px 15px;
+                margin: 15px 0;
+            }
+
+            .role-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            /* 角色卡片在移动端的优化 */
+            .role-card {
+                padding: 15px;
+            }
+            
+            .role-name {
+                font-size: 20px;
+            }
+            
+            /* 事件内容在移动端的优化 */
+            .event-content {
+                font-size: 16px;
+                line-height: 1.7;
+            }
+            
+            /* 选项容器在移动端的优化 */
+            .options-container {
+                margin-top: 20px;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 20px; /* 增大点击区域 */
+                margin-bottom: 15px;
+                font-size: 16px;
+                min-height: 48px; /* 确保最小点击区域高度 */
+                touch-action: manipulation; /* 优化触摸事件 */
+            }
+            
+            /* 结局页面在移动端的优化 */
+            .ending-content {
+                padding: 20px;
+                font-size: 16px;
+            }
+            
+            .ending-content h2 {
+                font-size: 24px;
+            }
+            
+            .personalized-statement {
+                font-size: 18px;
+                padding: 15px;
+            }
+            
+            .references {
+                padding: 15px;
+                font-size: 13px;
+            }
+            
+            /* 导航按钮在移动端的优化 */
+            .nav-buttons {
+                margin-top: 30px;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+                font-size: 16px;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 20px;
+            }
+            
+            /* 全屏结果页在移动端的优化 */
+            .fullscreen-result-container {
+                padding: 15px;
+            }
+            
+            .fullscreen-result-title {
+                font-size: 24px;
+                margin-bottom: 15px;
+                letter-spacing: 0.5px;
+            }
+            
+            .fullscreen-result-text {
+                font-size: 16px;
+                line-height: 1.9;
+                overflow-wrap: break-word;
+                word-wrap: break-word;
+                hyphens: auto;
+                letter-spacing: 0.3px;
+            }
+            
+            .next-result-btn {
+                padding: 12px 24px;
+                font-size: 16px;
+            }
+            
+            /* 选项选中状态的→指示器在移动端的优化 */
+            .option.selected::after {
+                right: 15px;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 音频元素 -->
+    <audio id="bg-music" loop>
+        <source src="audio/感动叙事短视频BGM-温情回忆-爱的讲述_爱给网_aigei_com.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- 板块音效 -->
+    <audio id="china-found" src="audio/新中国成立的欢呼声.mp3"></audio>
+    <audio id="battle-11" src="audio/制片帮素材_162748_战斗军事11.mp3"></audio>
+    <audio id="sewing-machine" src="audio/制片帮素材_103343_地毯打衬缝纫机mp4.mp3"></audio>
+    <audio id="professor-talk" src="audio/央大教授重庆谈判.mp3"></audio>
+    <audio id="professor-war" src="audio/央大教授内战爆发.mp3"></audio>
+    
+    <!-- 音乐控制按钮 -->
+    <div id="music-control" class="music-control">
+        <div class="wave">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+    <!-- 页面四角泛黄效果 -->
+    <div class="page-corner-yellowing top-left"></div>
+    <div class="page-corner-yellowing top-right"></div>
+    <div class="page-corner-yellowing bottom-left"></div>
+    <div class="page-corner-yellowing bottom-right"></div>
+    
+    <!-- 进度条 -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    
+    <!-- 水印 -->
+    <div class="watermark" id="watermark">民国34年</div>
+
+    <!-- 1949年教育标语片段 -->
+    <div class="educational-slogan slogan-left">教育为工农服务</div>
+    <div class="educational-slogan slogan-right">教育为生产建设服务</div>
+    <div class="educational-slogan slogan-top">教育要面向人民大众</div>
+
+    <!-- 角色选择页面 -->
+    <div id="role-selection" class="role-selection active">
+        <h1>1945-1949：中国的抉择</h1>
+        <p>请选择一个角色，开始你的探索之旅</p>
+        <div class="role-grid">
+            <!-- 角色卡片将通过JavaScript动态生成 -->
+        </div>
+    </div>
+
+    <!-- 历史事件页面 -->
+    <section id="history-events" class="history-events">
+        <!-- 更换角色按钮 -->
+        <div class="nav-buttons history-nav-buttons">
+            <button class="btn btn-secondary" id="change-role-btn-during">更换角色</button>
+        </div>
+        <!-- 事件内容将通过JavaScript动态生成 -->
+    </section>
+
+    <!-- 结局页面 -->
+    <div id="ending-page" class="ending-page">
+        <h1>历史的回响</h1>
+        <div class="ending-content">
+            <p>历史没有“如果”，只有“现实”。</p>
+            <p>1945-1949 年间，数千万中国人在战火与希望中做出自己的选择……</p>
+            <p>愿你在体验中，看到历史的复杂，也看到人的温度。</p>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" id="change-role-btn">更换角色</button>
+        </div>
+        <div class="references">
+            <h3>参考文献</h3>
+            <ol id="references-list">
+                <!-- 参考文献将通过JavaScript动态生成 -->
+            </ol>
+        </div>
+    </div>
+
+
+
+    <!-- 资料来源模态框 -->
+    <div id="source-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-source-modal">&times;</span>
+            <h3>资料来源</h3>
+            <div id="source-content">
+                <!-- 资料来源将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+
+
+
+    <script>
+        // 全局变量
+        let currentRole = null;
+        let currentEventIndex = 0;
+        let userChoices = []; // 记录用户的选择路径
+
+        // 角色数据
+        const roles = [
+            {
+                id: "limingyuan",
+                name: "李明远",
+                description: "北大历史系学生",
+                svg: `<svg class="role-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 20C38.954 20 30 28.954 30 40C30 51.046 38.954 60 50 60C61.046 60 70 51.046 70 40C70 28.954 61.046 20 50 20ZM50 55C42.766 55 37 49.234 37 42C37 34.766 42.766 29 50 29C57.234 29 63 34.766 63 42C63 49.234 57.234 55 50 55ZM25 70L35 80H65L75 70H25Z" fill="#3A2A1D"/>
+                </svg>`,
+                languageStyle: "激昂、理想主义、充满热情",
+                endingContent: {
+                    title: "青年理想的力量",
+                    content: "作为北大的进步青年，你的选择见证了那个时代知识分子的觉醒与担当。从请愿和平到参与革命，你用青春书写了理想的篇章。历史不会忘记，正是无数像你这样的青年，用热血和信念照亮了中国前进的道路。你们是时代的先锋，也是民族的希望。"
+                }
+            },
+            {
+                id: "wangxiuying",
+                name: "王秀英",
+                description: "上海纺织女工",
+                svg: `<svg class="role-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 20C38.954 20 30 28.954 30 40C30 51.046 38.954 60 50 60C61.046 60 70 51.046 70 40C70 28.954 61.046 20 50 20ZM50 55C42.766 55 37 49.234 37 42C37 34.766 42.766 29 50 29C57.234 29 63 34.766 63 42C63 49.234 57.234 55 50 55ZM20 70V90H80V70H20ZM30 75H70V85H30V75Z" fill="#3A2A1D"/>
+                </svg>`,
+                languageStyle: "现实、直接、关注生活",
+                endingContent: {
+                    title: "平凡中的伟大",
+                    content: "作为一名普通的纺织女工，你的选择展现了中国工人阶级的坚韧与力量。从争取自身权益到支持革命，你用双手编织了自己的命运，也为新中国的诞生贡献了力量。历史证明，正是无数像你这样的普通劳动者，构成了推动社会进步的坚实基础。"
+                }
+            },
+            {
+                id: "zhangbojun",
+                name: "张博钧",
+                description: "中央大学教授",
+                svg: `<svg class="role-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 20C38.954 20 30 28.954 30 40C30 51.046 38.954 60 50 60C61.046 60 70 51.046 70 40C70 28.954 61.046 20 50 20ZM50 55C42.766 55 37 49.234 37 42C37 34.766 42.766 29 50 29C57.234 29 63 34.766 63 42C63 49.234 57.234 55 50 55ZM25 70C25 68.343 26.343 67 28 67H72C73.657 67 75 68.343 75 70V90H25V70ZM35 75H65V85H35V75Z" fill="#3A2A1D"/>
+                </svg>`,
+                languageStyle: "理性、深邃、引经据典",
+                endingContent: {
+                    title: "知识分子的责任",
+                    content: "作为一名有良知的知识分子，你的选择体现了那个时代学者的责任与担当。从呼吁和平到支持革命，你用理性和智慧为中国的未来指明了方向。历史告诉我们，知识分子是社会的良心，你们的思考和选择往往影响着国家的命运。"
+                }
+            },
+            {
+                id: "liudayong",
+                name: "刘大勇",
+                description: "解放军战士",
+                svg: `<svg class="role-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 20C38.954 20 30 28.954 30 40C30 51.046 38.954 60 50 60C61.046 60 70 51.046 70 40C70 28.954 61.046 20 50 20ZM50 55C42.766 55 37 49.234 37 42C37 34.766 42.766 29 50 29C57.234 29 63 34.766 63 42C63 49.234 57.234 55 50 55ZM20 70H80V90H20V70ZM30 75H70V85H30V75Z" fill="#3A2A1D"/>
+                    <path d="M35 80V85H65V80H35Z" fill="#1F3A5F"/>
+                </svg>`,
+                languageStyle: "直白、干脆、充满力量",
+                endingContent: {
+                    title: "革命军人的忠诚",
+                    content: "作为一名英勇的解放军战士，你的选择展现了革命军人的忠诚与担当。从抗日战争到解放战争，你用鲜血和生命捍卫了国家的独立和民族的尊严。历史将永远铭记，正是无数像你这样的革命先烈，用牺牲换来了新中国的诞生。"
+                }
+            },
+            {
+                id: "agnes",
+                name: "爱格尼斯",
+                description: "《纽约时报》记者",
+                svg: `<svg class="role-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 20C38.954 20 30 28.954 30 40C30 51.046 38.954 60 50 60C61.046 60 70 51.046 70 40C70 28.954 61.046 20 50 20ZM50 55C42.766 55 37 49.234 37 42C37 34.766 42.766 29 50 29C57.234 29 63 34.766 63 42C63 49.234 57.234 55 50 55ZM25 70H75V90H25V70ZM35 75H65V85H35V75Z" fill="#3A2A1D"/>
+                    <circle cx="65" cy="35" r="3" fill="#1F3A5F"/>
+                    <circle cx="35" cy="35" r="3" fill="#1F3A5F"/>
+                </svg>`,
+                languageStyle: "客观、敏锐、注重细节",
+                endingContent: {
+                    title: "见证历史的眼睛",
+                    content: "作为一名外国记者，你的选择体现了新闻人的职业操守与人文关怀。从报道重庆谈判到见证新中国成立，你用客观的笔触记录了中国那段波澜壮阔的历史。历史感谢你，因为你让世界看到了一个真实的中国，也让后人能够更全面地了解这段改变中国命运的历史。"
+                }
+            }
+        ];
+
+        // 参考文献数据
+        const references = [
+            "《大公报》，1945-1949年相关报道",
+            "《中央日报》，1945-1949年相关报道",
+            "《人民日报》，1945-1949年相关报道",
+            "《中国人民解放军史》，军事科学院编",
+            "《中华人民共和国史》，中华书局",
+            "《上海工人运动史》，上海人民出版社",
+            "《北京学生运动史》，北京出版社",
+            "《重庆谈判》，人民出版社",
+            "《费正清对华回忆录》，哈佛大学东亚研究所编",
+            "《美国外交文件》，美国国务院",
+            "《中国现代思想资料简编》，辽宁人民出版社",
+            "《中国现代史资料选辑》，人民出版社",
+            "《淮海战役亲历记》，解放军出版社",
+            "《上海通史》，上海人民出版社",
+            "《北京大学史》，北京大学出版社",
+            "《中央大学校史》，南京大学出版社",
+            "《宋庆龄选集》，人民出版社",
+            "《中国工人运动史》，人民出版社",
+            "《上海经济史》，上海人民出版社",
+            "《大公报》1945年8月8日报道"
+        ];
+
+
+
+        // 历史事件数据
+        const events = [
+            {
+                id: "event1",
+                date: "1945年8月",
+                title: "重庆谈判",
+                soundEffect: {
+                    wangxiuying: "sewing-machine",
+                    zhangbojun: "professor-talk"
+                },
+                backgroundImage: {
+                    liudayong: "images/解放军战士.webp",
+                    agnes: "images/记者.jpg",
+                    zhangbojun: "images/知识分子.jpg",
+                    wangxiuying: "images/纺织女.jpg"
+                },
+                content: {
+                    limingyuan: "抗战胜利的消息传来，北大校园沸腾了。你和同学们在红楼前欢呼雀跃，庆祝八年抗战的胜利。然而，随之而来的是对国家前途的担忧。有传闻说蒋介石和毛泽东正在重庆进行和平谈判，你在想是否应该组织同学们前往重庆请愿和平。",
+                    wangxiuying: "日本投降的消息传到了上海纺织厂，工人们都很高兴，终于不用再受日本人的气了。但是厂里的气氛却越来越压抑，国民党的特务经常来工厂抓人，说要清查共产党。你听说重庆正在进行和平谈判，不知道这会对你们的生活产生什么影响。",
+                    zhangbojun: "作为中央大学的教授，你收到了国民党政府的邀请，参加重庆谈判的学者代表团。这是一个了解国家未来走向的重要机会，但你也知道其中充满了政治风险。你的学生们希望你能为和平发声，而一些同事则提醒你要谨慎行事。",
+                    liudayong: "你所在的解放军部队刚结束了在华北的战斗，正在休整。上级传来了重庆谈判的消息，说共产党为了和平愿意与国民党进行谈判。你和战友们都在讨论，不知道这次谈判能不能带来真正的和平，还是只是国民党的缓兵之计。",
+                    agnes: "作为《纽约时报》的记者，你从上海赶赴重庆，报道这场可能改变中国命运的谈判。你采访了各方人士，包括工商界代表、国民党官员和普通市民。你注意到重要人物既有和解与和平的言论，也有尖锐的政治分歧，这让你对谈判的前景产生了疑问。"
+                },
+                options: {
+                    limingyuan: [
+                        {
+                            id: "option1",
+                            text: "组织同学们前往重庆请愿和平",
+                            userPath: "你组织了一支学生代表团前往重庆，在谈判现场外举行了和平集会。国民党特务注意到了你的活动，将你列入了监视名单。",
+                            historyPath: "1945年8月，北京大学、清华大学等校学生组织了和平请愿团前往重庆。根据：《大公报》1945年8月8日报道。",
+                            longTermImpact: "你的行动引起了国民党当局的注意，在后来的学生运动中，你成为了被重点监视的对象。"
+                        },
+                        {
+                            id: "option2",
+                            text: "留在北平，通过学生刊物传播和平理念",
+                            userPath: "你留在了北平，在学生刊物上发表了多篇呼吁和平的文章，引起了广泛关注。",
+                            historyPath: "1945年8月，北大、清华等校学生创办了《和平日报》，传播和平建国理念。根据：《北京大学史》第三卷。",
+                            longTermImpact: "你的文章激发了更多学生关注政治，你成为了北平学生运动的重要参与者。"
+                        }
+                    ],
+                    wangxiuying: [
+                        {
+                            id: "option1",
+                            text: "参加工厂组织的和平请愿活动",
+                            userPath: "你参加了工厂组织的和平请愿活动，要求国民党停止内战，保障工人权益。请愿活动遭到了特务的破坏，你被打伤了。",
+                            historyPath: "1945年8月，上海工人举行了大规模的和平请愿活动，要求保障工人权益和停止内战。根据：《上海工人运动史》第二卷。",
+                            longTermImpact: "你的受伤激起了更多工人的愤怒，工厂的工会组织得到了进一步发展。"
+                        },
+                        {
+                            id: "option2",
+                            text: "暂时保持沉默，先观望局势发展",
+                            userPath: "你选择了暂时保持沉默，先观望局势发展。但工厂的状况越来越差，工资经常拖欠，工人的生活越来越困难。",
+                            historyPath: "1945年8月后，上海许多工厂陷入经济困境，工人工资经常拖欠。根据：《上海经济史》第三卷。",
+                            longTermImpact: "生活的压力让你逐渐认识到，只有积极争取权益，才能改变自己的命运。"
+                        }
+                    ],
+                    zhangbojun: [
+                        {
+                            id: "option1",
+                            text: "接受邀请，参加谈判代表团",
+                            userPath: "你接受了邀请，参加了重庆谈判的学者代表团。在谈判过程中，你提出了许多关于和平建国的建议，但大多数都没有被采纳。",
+                            historyPath: "1945年8月，国民党政府邀请了一批学者参加重庆谈判的咨询工作。根据：《中央大学校史》。",
+                            longTermImpact: "你的参与让你对国民党的本质有了更深刻的认识，后来你逐渐转向支持共产党。"
+                        },
+                        {
+                            id: "option2",
+                            text: "拒绝邀请，发表公开声明呼吁和平",
+                            userPath: "你拒绝了国民党政府的邀请，发表了一篇公开声明，呼吁国共双方以国家利益为重，实现真正的和平。",
+                            historyPath: "1945年8月，许多学者发表公开声明，呼吁国共双方停止对抗，实现和平。根据：《中国现代思想资料简编》。",
+                            longTermImpact: "你的声明引起了广泛关注，你成为了中间派学者的代表人物之一。"
+                        }
+                    ],
+                    liudayong: [
+                        {
+                            id: "option1",
+                            text: "相信谈判能带来和平，积极准备复员生产",
+                            userPath: "你相信重庆谈判能带来真正的和平，开始积极准备复员回家，与家人团聚。但不久后，国民党就发动了全面内战。",
+                            historyPath: "1945年8月，许多解放军战士都希望和平能够实现，开始准备复员回家。根据：《中国人民解放军史》第三卷。",
+                            longTermImpact: "国民党的背信弃义让你更加坚定了革命的决心，你成为了一名优秀的解放军指战员。"
+                        },
+                        {
+                            id: "option2",
+                            text: "保持警惕，继续加强军事训练",
+                            userPath: "你认为国民党不会轻易放弃独裁统治，继续加强军事训练，随时准备投入战斗。不久后，国民党果然发动了全面内战。",
+                            historyPath: "1945年8月，毛泽东在重庆谈判期间，多次指示解放军要保持警惕，加强战备。根据：《毛泽东选集》第四卷。",
+                            longTermImpact: "你的警惕性得到了上级的表扬，在后来的战斗中，你带领部队取得了多次胜利。"
+                        }
+                    ],
+                    agnes: [
+                        {
+                            id: "option1",
+                            text: "采访毛泽东，了解共产党的和平诚意",
+                            userPath: "你成功采访了毛泽东，他向你详细阐述了共产党的和平建国主张。你的报道在美国引起了很大反响，让更多美国人了解了中国的真实情况。",
+                            historyPath: "1945年8月，美国记者斯特朗采访了毛泽东，发表了著名的《毛泽东访问记》。根据：《斯特朗文集》。",
+                            longTermImpact: "你的报道改变了许多美国人对中国共产党的看法，你成为了美国最著名的中国问题专家之一。"
+                        },
+                        {
+                            id: "option2",
+                            text: "采访蒋介石，了解国民党的和平诚意",
+                            userPath: "你采访了蒋介石，他向你保证会努力实现和平建国。但你注意到，他同时也在积极准备内战。",
+                            historyPath: "1945年8月，许多美国记者采访了蒋介石，他表面上承诺和平，实际上却在调兵遣将。根据：《美国外交文件》。",
+                            longTermImpact: "你的报道揭示了国民党的真实意图，让你成为了国民党当局的眼中钉。"
+                        }
+                    ]
+                }
+            },
+            {
+                id: "event2",
+                date: "1946年6月",
+                title: "内战爆发",
+                soundEffect: {
+                    liudayong: "battle-11",
+                    limingyuan: "battle-11",
+                    wangxiuying: "battle-11",
+                    zhangbojun: "professor-war"
+                },
+                backgroundImage: {
+                    liudayong: "images/解放军战士.webp",
+                    agnes: "images/记者.jpg",
+                    zhangbojun: "images/知识分子.jpg",
+                    wangxiuying: "images/纺织女.jpg"
+                },
+                content: {
+                    limingyuan: "内战的消息传来，北大校园一片哗然。你和同学们都感到非常失望，原本以为的和平建国转眼间变成了泡影。学生们开始组织各种抗议活动，要求停止内战。你被选为学生会的代表之一，需要决定下一步的行动。",
+                    wangxiuying: "内战爆发后，上海的局势越来越不稳定。工厂的订单越来越少，工资拖欠的情况更加严重。工人们开始组织罢工，要求改善待遇。你所在的纺织厂也准备举行罢工，你需要决定是否参加。",
+                    zhangbojun: "内战爆发后，中央大学的气氛变得非常紧张。国民党特务经常来学校抓人，许多进步学生和教师都受到了迫害。你作为一名有影响力的教授，需要决定如何应对这种局面。",
+                    liudayong: "内战爆发后，你所在的部队立即投入了战斗。你被任命为排长，带领战士们在前线与国民党军队作战。在一次战斗中，你需要决定是否要冒险营救被困的战友。",
+                    agnes: "内战爆发后，你立即赶赴前线，报道战争的真实情况。你看到了许多无辜的平民在战争中流离失所，也看到了双方士兵的伤亡。你需要决定是否要继续报道战争，还是返回美国。"
+                },
+                options: {
+                    limingyuan: [
+                        {
+                            id: "option1",
+                            text: "组织大规模的反内战游行",
+                            userPath: "你组织了一次大规模的反内战游行，有数千名学生参加。游行遭到了国民党军警的镇压，许多学生受伤，你也被逮捕了。",
+                            historyPath: "1946年6月，北平学生举行了大规模的反内战游行，遭到了国民党军警的镇压。根据：《北京学生运动史》。",
+                            longTermImpact: "你的被捕激起了更多学生的愤怒，北平的学生运动更加蓬勃发展。"
+                        },
+                        {
+                            id: "option2",
+                            text: "开展校内的反内战宣传活动",
+                            userPath: "你决定在校园内开展反内战宣传活动，通过演讲、传单等方式传播和平理念。虽然没有引起大规模的抗议，但也让更多学生了解了战争的危害。",
+                            historyPath: "1946年6月，许多学校的学生都在校园内开展了反内战宣传活动。根据：《中国现代史资料选辑》。",
+                            longTermImpact: "你的宣传活动为后来的学生运动奠定了基础，你成为了学生中的意见领袖。"
+                        }
+                    ],
+                    wangxiuying: [
+                        {
+                            id: "option1",
+                            text: "积极参加罢工活动",
+                            userPath: "你积极参加了罢工活动，成为了罢工委员会的成员之一。罢工持续了一个月，最终工厂答应了工人的部分要求。",
+                            historyPath: "1946年6月，上海纺织工人举行了大规模的罢工，要求改善待遇。根据：《上海工人运动史》。",
+                            longTermImpact: "你的表现得到了工人的认可，你成为了工厂工会的重要成员。"
+                        },
+                        {
+                            id: "option2",
+                            text: "担心被报复，不参加罢工",
+                            userPath: "你担心被国民党特务报复，没有参加罢工。但看到其他工人为了争取权益而斗争，你心里感到很愧疚。",
+                            historyPath: "1946年6月，许多工人因为担心被报复而没有参加罢工。根据：《上海经济史》。",
+                            longTermImpact: "这次经历让你认识到，只有团结起来才能争取到自己的权益。"
+                        }
+                    ],
+                    zhangbojun: [
+                        {
+                            id: "option1",
+                            text: "公开发表声明，谴责内战",
+                            userPath: "你公开发表了一篇声明，谴责国民党发动内战，要求立即停止战争。声明发表后，你遭到了国民党特务的威胁。",
+                            historyPath: "1946年6月，许多教授公开发表声明，谴责国民党发动内战。根据：《中央大学校史》。",
+                            longTermImpact: "你的声明引起了广泛关注，你成为了进步知识分子的代表人物。"
+                        },
+                        {
+                            id: "option2",
+                            text: "保持沉默，专注于学术研究",
+                            userPath: "你选择了保持沉默，专注于学术研究。但看到学生和同事受到迫害，你心里感到很不安。",
+                            historyPath: "1946年6月，许多教授因为担心受到迫害而保持沉默。根据：《中国现代思想资料简编》。",
+                            longTermImpact: "这种沉默让你感到很痛苦，最终你还是决定站出来发声。"
+                        }
+                    ],
+                    liudayong: [
+                        {
+                            id: "option1",
+                            text: "冒险营救被困的战友",
+                            userPath: "你决定冒险营救被困的战友，带领几名战士深入敌后。经过激烈的战斗，你成功营救出了所有被困的战友，但也有两名战士牺牲了。",
+                            historyPath: "1946年6月，解放军战士经常冒着生命危险营救被困的战友。根据：《中国人民解放军史》。",
+                            longTermImpact: "你的英勇表现得到了上级的表扬，你被晋升为连长。"
+                        },
+                        {
+                            id: "option2",
+                            text: "为了避免更多伤亡，放弃营救",
+                            userPath: "你考虑到敌我力量悬殊，为了避免更多伤亡，决定放弃营救。被困的战友最终都牺牲了，你心里感到非常痛苦。",
+                            historyPath: "1946年6月，解放军在战斗中经常面临艰难的抉择。根据：《淮海战役亲历记》。",
+                            longTermImpact: "这次经历让你更加重视战术和策略，在后来的战斗中，你更加谨慎，也更加勇敢。"
+                        }
+                    ],
+                    agnes: [
+                        {
+                            id: "option1",
+                            text: "继续留在中国，报道战争的真实情况",
+                            userPath: "你决定继续留在中国，深入前线报道战争的真实情况。你的报道揭示了国民党军队的腐败和暴行，引起了国际社会的关注。",
+                            historyPath: "1946年6月，许多外国记者继续留在中国，报道内战的真实情况。根据：《费正清对华回忆录》。",
+                            longTermImpact: "你的报道改变了国际社会对中国内战的看法，你成为了最著名的战地记者之一。"
+                        },
+                        {
+                            id: "option2",
+                            text: "返回美国，向美国政府呼吁停止支持国民党",
+                            userPath: "你返回了美国，向美国政府和民众呼吁停止支持国民党。你的努力取得了一定的效果，美国政府开始重新评估对华政策。",
+                            historyPath: "1946年6月，许多美国记者返回美国，呼吁政府停止支持国民党。根据：《美国外交文件》。",
+                            longTermImpact: "你的努力推动了美国对华政策的转变，你成为了中美关系的重要推动者。"
+                        }
+                    ]
+                }
+            },
+            {
+                id: "event3",
+                date: "1948年9月",
+                title: "战略决战",
+                content: {
+                    limingyuan: "辽沈战役的消息传来，北大校园里的进步学生都非常兴奋。大家都意识到，解放战争已经进入了战略决战阶段，胜利的曙光就在眼前。学生们开始组织各种活动，支持解放军的战斗。你需要决定如何为解放战争贡献自己的力量。",
+                    wangxiuying: "辽沈战役后，上海的局势更加紧张。国民党军队开始大规模抓壮丁，工厂里的年轻工人都很害怕。同时，共产党的地下组织也在积极活动，准备迎接解放。你需要决定站在哪一边。",
+                    zhangbojun: "战略决战开始后，中央大学的气氛变得更加紧张。国民党特务更加疯狂地迫害进步师生，许多人都被迫离开了学校。同时，共产党也在积极争取知识分子的支持。你需要决定自己的去向。",
+                    liudayong: "你所在的部队参加了淮海战役，这是一场决定中国命运的大决战。你已经晋升为营长，带领战士们在前线与国民党军队浴血奋战。在一次关键的战斗中，你需要决定是否要冒着生命危险发动冲锋。",
+                    agnes: "战略决战开始后，你再次赶赴前线，报道这场决定中国命运的战争。你看到了解放军战士的英勇无畏，也看到了国民党军队的腐败和无能。你需要决定如何向世界报道这场战争。"
+                },
+                options: {
+                    limingyuan: [
+                        {
+                            id: "option1",
+                            text: "参加地下组织，为解放军提供情报",
+                            userPath: "你秘密参加了共产党的地下组织，利用学生的身份为解放军提供情报。你的情报帮助解放军成功攻占了北平。",
+                            historyPath: "1948年9月，北平的许多学生都参加了地下组织，为解放军提供情报。根据：《北京学生运动史》。",
+                            longTermImpact: "你的贡献得到了共产党的认可，解放后你成为了一名政府官员。"
+                        },
+                        {
+                            id: "option2",
+                            text: "继续开展学生运动，支持解放战争",
+                            userPath: "你继续组织学生开展各种活动，支持解放军的战斗。你还参与了保护学校财产的工作，为北平的和平解放做出了贡献。",
+                            historyPath: "1948年9月，北平的学生积极参与了保护学校和城市财产的工作。根据：《北京大学史》。",
+                            longTermImpact: "你的表现得到了学校和社会的认可，解放后你成为了一名教育工作者。"
+                        }
+                    ],
+                    wangxiuying: [
+                        {
+                            id: "option1",
+                            text: "参加共产党的地下组织，为解放上海做准备",
+                            userPath: "你秘密参加了共产党的地下组织，为解放上海做准备。你利用在工厂的身份，组织工人保护工厂财产，防止国民党破坏。",
+                            historyPath: "1948年9月，上海的许多工人都参加了地下组织，为解放上海做准备。根据：《上海工人运动史》。",
+                            longTermImpact: "你的贡献得到了共产党的认可，解放后你成为了工厂的领导干部。"
+                        },
+                        {
+                            id: "option2",
+                            text: "暂时保持中立，等待解放",
+                            userPath: "你决定暂时保持中立，等待解放的到来。但你也在暗中帮助那些受到国民党迫害的人。",
+                            historyPath: "1948年9月，许多上海市民都在等待解放的到来。根据：《上海通史》。",
+                            longTermImpact: "解放后，你积极参与了工厂的建设，成为了一名劳动模范。"
+                        }
+                    ],
+                    zhangbojun: [
+                        {
+                            id: "option1",
+                            text: "留在南京，为和平解放做贡献",
+                            userPath: "你决定留在南京，利用自己的影响力，为南京的和平解放做贡献。你与共产党的地下组织取得了联系，为和平解放提供了许多帮助。",
+                            historyPath: "1948年9月，许多南京的知识分子都为和平解放做出了贡献。根据：《中央大学校史》。",
+                            longTermImpact: "你的贡献得到了共产党的认可，解放后你成为了一名大学教授，继续为教育事业服务。"
+                        },
+                        {
+                            id: "option2",
+                            text: "前往台湾，继续学术研究",
+                            userPath: "你在国民党特务的威胁下，被迫前往台湾。在台湾，你继续从事学术研究，但心里始终牵挂着大陆。",
+                            historyPath: "1948年9月，许多知识分子被迫前往台湾。根据：《中国现代思想资料简编》。",
+                            longTermImpact: "你在台湾成为了著名的学者，但与大陆的分离成为了你一生的遗憾。"
+                        }
+                    ],
+                    liudayong: [
+                        {
+                            id: "option1",
+                            text: "发动冲锋，攻占敌人的阵地",
+                            userPath: "你决定发动冲锋，攻占敌人的阵地。经过激烈的战斗，你成功攻占了阵地，但也身受重伤。",
+                            historyPath: "1948年9月，解放军战士在淮海战役中经常发动冲锋，攻占敌人的阵地。根据：《淮海战役亲历记》。",
+                            longTermImpact: "你的英勇表现得到了上级的表彰，你被授予了战斗英雄的称号。"
+                        },
+                        {
+                            id: "option2",
+                            text: "采用战术，智取敌人的阵地",
+                            userPath: "你决定采用战术，智取敌人的阵地。你派了几名战士迂回到敌人的后方，成功地攻占了阵地，减少了伤亡。",
+                            historyPath: "1948年9月，解放军在淮海战役中经常采用灵活的战术，智取敌人的阵地。根据：《中国人民解放军史》。",
+                            longTermImpact: "你的战术才能得到了上级的认可，你被晋升为团长。"
+                        }
+                    ],
+                    agnes: [
+                        {
+                            id: "option1",
+                            text: "客观报道战争，揭示真实情况",
+                            userPath: "你坚持客观报道战争，揭示了战争的真实情况。你的报道让世界了解了中国人民的选择，也让美国政府重新审视对华政策。",
+                            historyPath: "1948年9月，许多外国记者都客观报道了中国的战略决战。根据：《美国外交文件》。",
+                            longTermImpact: "你的报道影响了国际社会对中国的看法，你成为了最受尊敬的记者之一。"
+                        },
+                        {
+                            id: "option2",
+                            text: "支持共产党，积极宣传解放军的胜利",
+                            userPath: "你被解放军的英勇事迹所感动，开始积极宣传解放军的胜利。你的报道改变了许多人对共产党的看法。",
+                            historyPath: "1948年9月，许多外国记者都被解放军的胜利所感动，开始宣传共产党的主张。根据：《费正清对华回忆录》。",
+                            longTermImpact: "你的报道让更多人了解了中国共产党，你成为了中美友好的使者。"
+                        }
+                    ]
+                }
+            },
+            {
+                id: "event3",
+                date: "1949年10月",
+                title: "新中国成立",
+                content: {
+                    limingyuan: "新中国成立的消息传来，北大校园一片欢腾。你和同学们都非常激动，纷纷走上街头，庆祝这个历史性的时刻。你作为一名进步学生，已经为新中国的成立做出了自己的贡献，现在你需要决定未来的道路。",
+                    wangxiuying: "上海解放后，工厂恢复了生产，工人们的生活也得到了改善。新中国成立的消息传来，工厂里的工人们都非常高兴，纷纷举行庆祝活动。你作为工厂的工会干部，需要决定如何为新中国的建设贡献自己的力量。",
+                    zhangbojun: "南京解放后，你继续留在中央大学任教。新中国成立的消息传来，你感到非常欣慰，终于看到了国家的希望。作为一名知识分子，你需要决定如何为新中国的建设贡献自己的智慧。",
+                    liudayong: "新中国成立时，你正在参加解放西南的战斗。听到这个消息，你和战友们都非常激动，纷纷发誓要为新中国的建设贡献自己的力量。战斗结束后，你需要决定自己的去向。",
+                    agnes: "新中国成立时，你正在北京采访。你见证了开国大典的盛况，被中国人民的热情所感染。作为一名外国记者，你需要决定如何向世界报道这个历史性的时刻。"
+                },
+                options: {
+                    limingyuan: [
+                        {
+                            id: "option1",
+                            text: "参加政府工作，为新中国的建设服务",
+                            userPath: "你决定参加政府工作，为新中国的建设服务。你被分配到了教育部，负责教育改革工作。",
+                            historyPath: "1949年10月，许多进步学生都参加了政府工作。根据：《中国现代史资料选辑》。",
+                            longTermImpact: "你的工作为新中国的教育事业做出了重要贡献，你成为了一名杰出的教育家。"
+                        },
+                        {
+                            id: "option2",
+                            text: "继续学习，成为一名学者",
+                            userPath: "你决定继续学习，成为一名学者。你留在北大攻读研究生，后来成为了一名著名的历史学家。",
+                            historyPath: "1949年10月，许多进步学生都选择了继续深造。根据：《北京大学史》。",
+                            longTermImpact: "你的学术研究为中国的历史研究做出了重要贡献，你成为了一名杰出的学者。"
+                        }
+                    ],
+                    wangxiuying: [
+                        {
+                            id: "option1",
+                            text: "继续在工厂工作，为新中国的工业建设贡献力量",
+                            userPath: "你决定继续在工厂工作，为新中国的工业建设贡献力量。你努力学习技术，成为了一名劳动模范。",
+                            historyPath: "1949年10月，许多工人都积极投身于新中国的工业建设。根据：《上海工人运动史》。",
+                            longTermImpact: "你的贡献得到了国家的认可，你成为了一名杰出的工人代表。"
+                        },
+                        {
+                            id: "option2",
+                            text: "参加夜校学习，提高自己的文化水平",
+                            userPath: "你参加了工厂举办的夜校，努力学习文化知识。后来，你成为了工厂的一名管理人员。",
+                            historyPath: "1949年10月，许多工人都参加了夜校学习，提高自己的文化水平。根据：《中国现代史资料选辑》。",
+                            longTermImpact: "你的努力改变了自己的命运，你成为了新中国工人阶级的优秀代表。"
+                        }
+                    ],
+                    zhangbojun: [
+                        {
+                            id: "option1",
+                            text: "继续在大学任教，培养新中国的建设者",
+                            userPath: "你决定继续在大学任教，培养新中国的建设者。你积极参与了教学改革，为新中国的教育事业做出了重要贡献。",
+                            historyPath: "1949年10月，许多知识分子都选择了继续在大学任教。根据：《中央大学校史》。",
+                            longTermImpact: "你的教学和研究为新中国的科学事业做出了重要贡献，你成为了一名杰出的科学家。"
+                        },
+                        {
+                            id: "option2",
+                            text: "参加政府工作，为新中国的建设出谋划策",
+                            userPath: "你决定参加政府工作，为新中国的建设出谋划策。你被分配到了科学院，负责科学规划工作。",
+                            historyPath: "1949年10月，许多知识分子都参加了政府工作。根据：《中国现代思想资料简编》。",
+                            longTermImpact: "你的规划为新中国的科学事业奠定了基础，你成为了一名杰出的科学管理者。"
+                        }
+                    ],
+                    liudayong: [
+                        {
+                            id: "option1",
+                            text: "继续留在军队，为新中国的国防事业贡献力量",
+                            userPath: "你决定继续留在军队，为新中国的国防事业贡献力量。你参加了抗美援朝战争，立下了赫赫战功。",
+                            historyPath: "1949年10月，许多解放军战士都选择了继续留在军队。根据：《中国人民解放军史》。",
+                            longTermImpact: "你的贡献得到了国家的认可，你成为了一名杰出的军事将领。"
+                        },
+                        {
+                            id: "option2",
+                            text: "复员回家，建设家乡",
+                            userPath: "你决定复员回家，建设家乡。你带领乡亲们发展生产，改善生活，成为了一名优秀的农村干部。",
+                            historyPath: "1949年10月，许多解放军战士都选择了复员回家，建设家乡。根据：《中国现代史资料选辑》。",
+                            longTermImpact: "你的工作为家乡的发展做出了重要贡献，你成为了一名杰出的农村工作者。"
+                        }
+                    ],
+                    agnes: [
+                        {
+                            id: "option1",
+                            text: "继续留在中国，报道新中国的建设成就",
+                            userPath: "你决定继续留在中国，报道新中国的建设成就。你的报道让世界了解了新中国的真实情况，促进了中美两国的交流。",
+                            historyPath: "1949年10月，许多外国记者都选择了继续留在中国。根据：《费正清对华回忆录》。",
+                            longTermImpact: "你的报道为中美关系的发展做出了重要贡献，你成为了一名杰出的记者和外交家。"
+                        },
+                        {
+                            id: "option2",
+                            text: "返回美国，撰写关于中国的书籍",
+                            userPath: "你返回美国，撰写了一本关于中国的书籍，介绍了新中国的成立和建设成就。这本书在美国引起了很大反响，改变了许多美国人对中国的看法。",
+                            historyPath: "1949年10月，许多外国记者都撰写了关于中国的书籍。根据：《美国外交文件》。",
+                            longTermImpact: "你的书籍成为了研究中国现代史的重要资料，你成为了一名杰出的作家和学者。"
+                        }
+                    ]
+                }
+            }
+        ];
+
+        // 生成角色卡片
+        function generateRoleCards() {
+            const roleGrid = document.querySelector('.role-grid');
+            roleGrid.innerHTML = ''; // 清空现有卡片
+            
+            roles.forEach((role, index) => {
+                const roleCard = document.createElement('div');
+                roleCard.className = 'role-card';
+                roleCard.dataset.roleId = role.id;
+                roleCard.style.animationDelay = `${index * 0.15}s`;
+                
+                roleCard.innerHTML = `
+                    <div class="role-svg-container">
+                        ${role.svg}
+                    </div>
+                    <h3 class="role-name">${role.name}</h3>
+                    <p class="role-description">${role.description}</p>
+                `;
+                
+                // 添加鼠标事件
+                roleCard.addEventListener('click', () => selectRole(role, roleCard));
+                
+                // 添加选中效果
+                roleCard.addEventListener('mousedown', () => {
+                    roleCard.style.transform = 'translateY(-3px) scale(0.98)';
+                });
+                
+                roleCard.addEventListener('mouseup', () => {
+                    roleCard.style.transform = '';
+                });
+                
+                roleGrid.appendChild(roleCard);
+            });
+        }
+
+        // 选择角色
+        function selectRole(role, roleCard) {
+            // 移除所有角色卡片的选中状态
+            document.querySelectorAll('.role-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // 添加当前选中卡片的选中状态
+            roleCard.classList.add('selected');
+            
+            // 延迟切换页面，让用户看到选中效果
+            setTimeout(() => {
+                currentRole = role;
+                
+                // 使用统一的页面过渡动画
+                const roleSelection = document.getElementById('role-selection');
+                const historyEvents = document.getElementById('history-events');
+                
+                roleSelection.classList.add('page-transitioning-out');
+                
+                // 等待过渡动画完成后再切换页面
+                setTimeout(() => {
+                    roleSelection.classList.remove('active', 'page-transitioning-out');
+                    historyEvents.classList.add('active');
+                    showEvent(0);
+                }, 400);
+            }, 300);
+        }
+
+        // 更新民国年份水印
+        function updateWatermark(dateStr) {
+            // 提取年份
+            const year = parseInt(dateStr.substring(0, 4));
+            // 转换为民国年份（民国元年是1912年）
+            const republicanYear = year - 1911;
+            // 更新水印
+            document.getElementById('watermark').textContent = `民国${republicanYear}年`;
+        }
+        
+        // 为文本重点词添加强调效果的函数
+        function emphasizeKeywords(text) {
+            // 定义不同类型的重点词
+            const eventNames = ['重庆谈判', '内战爆发', '战略决战', '新中国成立', '淮海战役', '辽沈战役', '平津战役', '抗日战争', '解放战争', '学生运动', '工人罢工', '和平请愿', '反内战游行'];
+            const historicalFigures = ['毛泽东', '蒋介石', '周恩来', '朱德', '刘少奇', '邓小平', '宋庆龄', '张学良', '李宗仁', '彭德怀', '林彪', '陈毅', '刘伯承', '邓小平', '陈云'];
+            const politicalTerms = ['和平建国', '战略决战', '解放区', '国民党', '共产党', '解放军', '内战', '抗战', '和平谈判', '土地改革', '民主运动', '独裁统治', '革命', '进步', '保守', '地下组织', '学生代表', '工会组织', '中间派', '进步分子', '特务组织', '军事训练'];
+            const timePoints = ['1945年8月', '1945年9月', '1945年10月', '1946年6月', '1947年5月', '1948年9月', '1948年11月', '1949年1月', '1949年4月', '1949年10月'];
+            const organizations = ['北京大学', '中央大学', '《纽约时报》', '《大公报》', '《中央日报》', '《人民日报》', '学生会', '工会', '解放军', '国民党军队', '国民政府', '地下党', '共产党地下组织', '学生运动委员会', '工人运动委员会', '进步学生团体'];
+            const locations = ['重庆', '北平', '上海', '南京', '华北', '华东', '解放区', '国统区', '陕北', '东北', '江南', '中原', '西南', '西北', '华南', '长江', '黄河', '珠江'];
+            
+            // 替换历史事件名称（加粗并变色）
+            eventNames.forEach(name => {
+                const regex = new RegExp(name, 'g');
+                text = text.replace(regex, `<span class="keyword-event">${name}</span>`);
+            });
+            
+            // 替换历史人物（加粗并加背景色）
+            historicalFigures.forEach(figure => {
+                const regex = new RegExp(figure, 'g');
+                text = text.replace(regex, `<span class="keyword-figure">${figure}</span>`);
+            });
+            
+            // 替换政治术语（加粗）
+            politicalTerms.forEach(term => {
+                const regex = new RegExp(term, 'g');
+                text = text.replace(regex, `<span class="keyword-term">${term}</span>`);
+            });
+            
+            // 替换时间点（加粗并斜体）
+            timePoints.forEach(point => {
+                const regex = new RegExp(point, 'g');
+                text = text.replace(regex, `<span class="keyword-time">${point}</span>`);
+            });
+            
+            // 替换组织名称（加粗并变色）
+            organizations.forEach(organization => {
+                const regex = new RegExp(organization, 'g');
+                text = text.replace(regex, `<span class="keyword-organization">${organization}</span>`);
+            });
+            
+            // 替换地点名称（加粗并变色）
+            locations.forEach(location => {
+                const regex = new RegExp(location, 'g');
+                text = text.replace(regex, `<span class="keyword-location">${location}</span>`);
+            });
+            
+            return text;
+        }
+        
+        // 更新进度条
+        function updateProgressBar(index) {
+            const progressBar = document.getElementById('progress-bar');
+            const percentage = (index / (events.length - 1)) * 100;
+            progressBar.style.width = `${percentage}%`;
+        }
+        
+        // 显示事件
+        function showEvent(index) {
+            const event = events[index];
+            const eventsContainer = document.getElementById('history-events');
+            
+            // 获取当前事件容器（如果存在）
+            const currentEventContainer = eventsContainer.querySelector('.event-container');
+            
+            // 更新进度条
+            updateProgressBar(index);
+            
+            // 根据事件索引决定动画方向
+            const isNext = index > currentEventIndex;
+            const animationClass = isNext ? 'event-transition-right' : 'event-transition-left';
+            
+            // 暂停所有当前播放的音效
+            const soundEffects = document.querySelectorAll('audio[id]');
+            soundEffects.forEach(sound => {
+                if (sound.id !== 'bg-music') {
+                    sound.pause();
+                    sound.currentTime = 0;
+                }
+            });
+            
+            // 播放当前事件和角色对应的音效
+            if (event.soundEffect && event.soundEffect[currentRole.id]) {
+                const soundId = event.soundEffect[currentRole.id];
+                const soundEffect = document.getElementById(soundId);
+                if (soundEffect) {
+                    soundEffect.play().catch(error => console.error("音效播放失败:", error));
+                }
+            }
+            
+            // 根据事件切换背景音乐
+            const bgMusic = document.getElementById('bg-music');
+            const chinaFoundSound = document.getElementById('china-found');
+            
+            // 如果是新中国成立事件，切换到专门的背景音乐
+            if (event.title === '新中国成立') {
+                // 暂停默认背景乐
+                bgMusic.pause();
+                
+                // 播放新中国成立的欢呼声
+                chinaFoundSound.play().catch(error => console.error("新中国成立音乐播放失败:", error));
+            } else {
+                // 确保新中国成立音乐已停止
+                if (!chinaFoundSound.paused) {
+                    chinaFoundSound.pause();
+                    chinaFoundSound.currentTime = 0;
+                }
+                
+                // 恢复默认背景乐（如果没有被静音）
+                if (!bgMusic.muted && bgMusic.paused) {
+                    bgMusic.play().catch(error => console.error("背景乐恢复失败:", error));
+                }
+            }
+            
+            // 更新水印为当前事件的民国年份
+            updateWatermark(event.date);
+            
+            // 确定事件是否重要
+            const importantEvents = ['重庆谈判', '内战爆发', '战略决战', '解放战争', '新中国成立'];
+            const isImportant = importantEvents.includes(event.title);
+            
+            // 创建事件容器并添加适当的CSS类
+            const eventContainer = document.createElement('div');
+            
+            // 基础类
+            let containerClasses = `event-container ${animationClass}`;
+            
+            // 根据事件标题添加特定的背景图片类
+            if (event.title === '重庆谈判') {
+                containerClasses += ' chongqing-talks';
+            } else if (event.title === '内战爆发') {
+                containerClasses += ' civil-war';
+            } else if (event.title === '战略决战') {
+                containerClasses += ' strategic-battle';
+            } else if (event.title === '新中国成立') {
+                containerClasses += ' new-china';
+            } else if (currentRole.id === 'limingyuan' && event.title === '北大青年最后历史回响') {
+                containerClasses += ' limingyuan-history';
+            }
+            
+            eventContainer.className = containerClasses;
+            
+            // 设置当前角色和事件对应的背景图片
+            if (event.backgroundImage && event.backgroundImage[currentRole.id]) {
+                const bgImagePath = event.backgroundImage[currentRole.id];
+                eventContainer.style.backgroundImage = `url('${bgImagePath}')`;
+                eventContainer.style.backgroundSize = 'cover';
+                eventContainer.style.backgroundPosition = 'center';
+                eventContainer.style.backgroundRepeat = 'no-repeat';
+                
+                // 确保文本清晰可见
+                eventContainer.style.color = 'white';
+                eventContainer.style.textShadow = '2px 2px 4px rgba(0, 0, 0, 0.8)';
+            } else {
+                // 对没有角色特定背景图但有通用背景图的事件，确保文本清晰可见
+                if (event.title === '重庆谈判' || event.title === '内战爆发' || event.title === '战略决战' || event.title === '新中国成立' || (currentRole.id === 'limingyuan' && event.title === '北大青年最后历史回响')) {
+                    eventContainer.style.color = 'white';
+                    eventContainer.style.textShadow = '2px 2px 4px rgba(0, 0, 0, 0.8)';
+                }
+            }
+            
+            eventContainer.innerHTML = `
+                <div class="event-header">
+                    <div class="event-date">${event.date}</div>
+                    <h2 class="event-title ${isImportant ? 'important' : ''}">${event.title}</h2>
+                </div>
+                <div class="event-content">${emphasizeKeywords(event.content[currentRole.id])}</div>
+                <div class="options-container">
+                    <!-- 选项将动态生成 -->
+                </div>
+            `;
+
+            const optionsContainer = eventContainer.querySelector('.options-container');
+            
+            // 确保选项容器和事件头的背景不会影响图片显示
+            if (event.title === '重庆谈判' || event.title === '内战爆发' || event.title === '战略决战' || event.title === '新中国成立' || (currentRole.id === 'limingyuan' && event.title === '北大青年最后历史回响')) {
+                // 移除选项容器的毛玻璃效果
+                optionsContainer.style.background = 'transparent';
+                optionsContainer.style.backdropFilter = 'none';
+                optionsContainer.style.backgroundBlendMode = 'normal';
+                optionsContainer.style.border = 'none';
+                optionsContainer.style.boxShadow = 'none';
+                
+                // 移除事件头的毛玻璃效果
+                const eventHeader = eventContainer.querySelector('.event-header');
+                if (eventHeader) {
+                    eventHeader.style.background = 'transparent';
+                    eventHeader.style.backdropFilter = 'none';
+                    eventHeader.style.backgroundBlendMode = 'normal';
+                    eventHeader.style.boxShadow = 'none';
+                }
+            }
+            event.options[currentRole.id].forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-text">${emphasizeKeywords(option.text)}</div>
+                    <div class="option-result user-path option-result-hidden">
+                        <span class="option-result-label">你的路径：</span>${emphasizeKeywords(option.userPath)}
+                    </div>
+                    <div class="option-result history-path option-result-hidden">
+                        <span class="option-result-label">真实路径：</span>${emphasizeKeywords(option.historyPath)}
+                    </div>
+                    <div class="option-result long-term-impact option-result-hidden">
+                        <span class="option-result-label">长期影响：</span>${emphasizeKeywords(option.longTermImpact)}
+                    </div>
+                `;
+                
+                // 为重庆谈判、内战爆发、战略决战和新中国成立事件，以及北大青年角色的选项卡片设置透明背景
+                if (event.title === '重庆谈判' || event.title === '内战爆发' || event.title === '战略决战' || event.title === '新中国成立' || currentRole.id === 'limingyuan') {
+                    optionElement.style.background = 'transparent';
+                    optionElement.style.border = '1px solid rgba(255, 255, 255, 0.3)';
+                    optionElement.style.backdropFilter = 'none';
+                    optionElement.style.boxShadow = 'none';
+                    // 隐藏选项上的水印
+                    optionElement.innerHTML += '<style>\n.option::after { display: none !important; }\n</style>';
+                }
+                
+                // 添加点击事件，实现全屏结果切换
+                optionElement.addEventListener('click', () => {
+                    // 记录用户选择
+                    userChoices.push({
+                        eventIndex: index,
+                        optionId: option.id,
+                        optionText: option.text
+                    });
+                    showFullscreenResult(option, 0);
+                });
+                
+                // 全屏结果显示函数
+                function showFullscreenResult(option, resultIndex) {
+                    // 创建全屏容器
+                    const container = document.createElement('div');
+                    container.className = 'fullscreen-result-container';
+                    
+                    // 设置内容 - 双栏布局显示你的路径和真实路径
+                    container.innerHTML = `
+                        <div class="dual-column-container">
+                            <!-- 你的路径 - 左上 -->
+                            <div class="your-path-section">
+                                <h2 class="fullscreen-result-title">你的路径</h2>
+                                <p class="fullscreen-result-text">${emphasizeKeywords(option.userPath)}</p>
+                            </div>
+                            
+                            <!-- 真实路径 - 右下 -->
+                            <div class="real-path-section">
+                                <h2 class="fullscreen-result-title">真实路径</h2>
+                                <p class="fullscreen-result-text">${emphasizeKeywords(option.historyPath)}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 报纸表情按钮 -->
+                        <button class="newspaper-btn" id="newspaper-btn">📰</button>
+                    `;
+                    
+                    // 添加到页面
+                    document.body.appendChild(container);
+                    
+                    // 报纸按钮点击事件
+                    const newspaperBtn = container.querySelector('#newspaper-btn');
+                    newspaperBtn.addEventListener('click', () => {
+                        // 应用中心扩散消失动画
+                        container.style.animation = 'spreadFromCenter 1s ease-in-out forwards';
+                        
+                        // 动画结束后显示长期影响内容并保留画面
+                        setTimeout(() => {
+                            // 移除动画样式
+                            container.style.animation = '';
+                            
+                            // 替换内容为长期影响
+                            container.innerHTML = `
+                                <div class="dual-column-container">
+                                    <!-- 长期影响内容 -->
+                                    <div class="your-path-section">
+                                        <h2 class="fullscreen-result-title">长期影响</h2>
+                                        <p class="fullscreen-result-text">${emphasizeKeywords(option.longTermImpact)}</p>
+                                    </div>
+                                    <div class="real-path-section">
+                                        <h2 class="fullscreen-result-title">历史影响</h2>
+                                        <p class="fullscreen-result-text">${emphasizeKeywords(option.longTermImpact)}</p>
+                                    </div>
+                                    
+                                    <!-- 报纸表情按钮 -->
+                                    <button class="newspaper-btn" id="long-term-newspaper-btn">📰</button>
+                                </div>
+                            `;
+                            
+                            // 长期影响页面的报纸按钮点击事件
+                            const longTermNewspaperBtn = container.querySelector('#long-term-newspaper-btn');
+                            longTermNewspaperBtn.addEventListener('click', () => {
+                                // 应用中心扩散消失动画
+                                container.style.animation = 'spreadFromCenter 1s ease-in-out forwards';
+                                
+                                // 动画结束后跳转到下一个时间节点
+                                setTimeout(() => {
+                                    // 移除容器
+                                    document.body.removeChild(container);
+                                    
+                                    // 跳转到下一个时间节点
+                                    currentEventIndex++;
+                                    if (currentEventIndex < events.length) {
+                                        showEvent(currentEventIndex);
+                                    }
+                                }, 1000); // 与动画时间匹配
+                            });
+                        }, 1000); // 与动画时间匹配
+                    });
+                }
+                
+                optionsContainer.appendChild(optionElement);
+            });
+
+            // 处理事件容器的切换
+            if (currentEventContainer) {
+                // 添加淡出动画类
+                const fadeOutClass = isNext ? 'event-transition-left event-fade-out' : 'event-transition-right event-fade-out';
+                currentEventContainer.className = `event-container ${fadeOutClass}`;
+                
+                // 等待淡出动画完成后再添加新的事件容器
+                setTimeout(() => {
+                    // 保留导航按钮
+                    const navButtons = eventsContainer.querySelector('.history-nav-buttons');
+                    eventsContainer.innerHTML = '';
+                    if (navButtons) {
+                        eventsContainer.appendChild(navButtons);
+                    }
+                    
+                    eventsContainer.appendChild(eventContainer);
+                    
+                    // 创建或更新时间线导航
+                    createTimelineNavigation(index);
+                    
+                    bindRoleChangeEvents(); // 每次显示事件后重新绑定事件
+                }, 400); // 等待淡出动画完成 (800ms * 0.5)
+            } else {
+                // 没有当前事件容器，直接添加新的
+                // 保留导航按钮
+                const navButtons = eventsContainer.querySelector('.history-nav-buttons');
+                eventsContainer.innerHTML = '';
+                if (navButtons) {
+                    eventsContainer.appendChild(navButtons);
+                }
+                
+                eventsContainer.appendChild(eventContainer);
+                
+                // 创建或更新时间线导航
+                createTimelineNavigation(index);
+                
+                bindRoleChangeEvents(); // 每次显示事件后重新绑定事件
+            }
+        }
+
+        // 创建时间线导航的函数
+        function createTimelineNavigation(currentIndex) {
+            // 检查时间线导航是否已存在
+            let timelineNav = document.querySelector('.timeline-nav');
+            
+            // 如果不存在，创建新的时间线导航
+            if (!timelineNav) {
+                timelineNav = document.createElement('div');
+                timelineNav.className = 'timeline-nav';
+                timelineNav.innerHTML = `
+                    <div class="timeline-container">
+                        <div class="timeline-line"></div>
+                        <!-- 时间线节点将动态生成 -->
+                    </div>
+                `;
+                document.body.appendChild(timelineNav);
+            }
+            
+            const timelineContainer = timelineNav.querySelector('.timeline-container');
+            
+            // 清空现有节点
+            const existingNodes = timelineContainer.querySelectorAll('.timeline-node');
+            existingNodes.forEach(node => node.remove());
+            
+            // 生成时间线节点
+            events.forEach((event, index) => {
+                const node = document.createElement('div');
+                node.className = `timeline-node ${index === currentIndex ? 'active' : ''}`;
+                node.innerHTML = `
+                    <div class="timeline-node-dot"></div>
+                    <div class="timeline-node-date">${event.date}</div>
+                    <div class="timeline-node-title">${event.title}</div>
+                `;
+                
+                // 添加点击事件
+                node.addEventListener('click', () => {
+                    currentEventIndex = index;
+                    showEvent(currentEventIndex);
+                });
+                
+                timelineContainer.appendChild(node);
+            });
+        }
+        
+        // 分析用户选择模式的函数
+        function analyzeUserChoices() {
+            if (userChoices.length === 0) return { mainPattern: 'balanced' };
+            
+            const analysis = {
+                progressiveChoices: 0,
+                cautiousChoices: 0,
+                practicalChoices: 0,
+                radicalChoices: 0,
+                totalChoices: userChoices.length
+            };
+            
+            userChoices.forEach(choice => {
+                const optionText = choice.optionText;
+                
+                // 分析选择模式
+                if (optionText.includes('积极') || optionText.includes('参加') || optionText.includes('支持') || 
+                    optionText.includes('冲锋') || optionText.includes('请愿') || choice.optionId === 'option1') {
+                    analysis.progressiveChoices++;
+                }
+                
+                if (optionText.includes('保持') || optionText.includes('谨慎') || optionText.includes('观望') || 
+                    optionText.includes('中立') || optionText.includes('沉默') || choice.optionId === 'option2') {
+                    analysis.cautiousChoices++;
+                }
+                
+                if (optionText.includes('实际') || optionText.includes('具体') || optionText.includes('可行') || 
+                    optionText.includes('利益') || optionText.includes('改善')) {
+                    analysis.practicalChoices++;
+                }
+                
+                if (optionText.includes('坚决') || optionText.includes('彻底') || optionText.includes('无条件') || 
+                    optionText.includes('斗争') || optionText.includes('反抗')) {
+                    analysis.radicalChoices++;
+                }
+            });
+            
+            // 确定主要选择模式
+            let mainPattern = 'balanced';
+            let maxCount = 0;
+            
+            if (analysis.progressiveChoices > maxCount) {
+                maxCount = analysis.progressiveChoices;
+                mainPattern = 'progressive';
+            }
+            
+            if (analysis.cautiousChoices > maxCount) {
+                maxCount = analysis.cautiousChoices;
+                mainPattern = 'cautious';
+            }
+            
+            if (analysis.practicalChoices > maxCount) {
+                maxCount = analysis.practicalChoices;
+                mainPattern = 'practical';
+            }
+            
+            if (analysis.radicalChoices > maxCount) {
+                maxCount = analysis.radicalChoices;
+                mainPattern = 'radical';
+            }
+            
+            // 如果没有明显的主导模式，判定为平衡
+            if (maxCount < analysis.totalChoices * 0.4) {
+                mainPattern = 'balanced';
+            }
+            
+            return { ...analysis, mainPattern };
+        }
+        
+        // 生成个性化语句的函数
+        function generatePersonalizedStatement(choiceAnalysis) {
+            const roleId = currentRole.id;
+            const pattern = choiceAnalysis.mainPattern;
+            
+            // 为每个角色和选择模式定义个性化语句
+            const statements = {
+                limingyuan: {
+                    progressive: `作为北大进步青年，你始终站在时代前列，用热血和理想书写了属于${currentRole.name}的青春华章。你的每一次选择都彰显了青年知识分子的担当与勇气，成为那个时代最耀眼的星光。`,
+                    cautious: `在动荡的年代里，你保持着学者的冷静与理性，用深思熟虑的选择诠释了知识的力量。${currentRole.name}的谨慎并非退缩，而是对历史负责的智慧体现。`,
+                    practical: `你将理想扎根于现实的土壤，用实际行动践行着知识分子的社会责任感。${currentRole.name}的每一步都走得踏实有力，为国家的未来贡献了自己的智慧与力量。`,
+                    radical: `你以无畏的勇气和坚定的信念，站在了革命的最前沿。${currentRole.name}的激进不是冲动，而是对旧制度的彻底否定和对新世界的热烈追求。`,
+                    balanced: `在历史的十字路口，你用多元的视角和包容的心态审视每一个选择。${currentRole.name}的平衡之道，正是那个时代最需要的智慧与勇气。`
+                },
+                wangxiuying: {
+                    progressive: `作为普通工人的你，始终站在斗争的第一线，用汗水和热血捍卫着自身的权益。${currentRole.name}的积极参与，展现了中国工人阶级的坚韧与力量。`,
+                    cautious: `在动荡的局势中，你选择了观察与等待，用自己的方式保护着家人和工友。${currentRole.name}的谨慎，是普通劳动者对生活的责任与担当。`,
+                    practical: `你始终关注着最实际的问题，用务实的态度改善着自己和工友的生活。${currentRole.name}的每一个选择，都体现了劳动人民的智慧与坚韧。`,
+                    radical: `你以不屈的斗志和彻底的反抗精神，投身于改变命运的斗争。${currentRole.name}的激进，是被压迫者对公平正义的强烈渴望。`,
+                    balanced: `在复杂的社会环境中，你巧妙地平衡了个人利益与集体诉求。${currentRole.name}的选择，展现了普通劳动者的生存智慧与社会责任感。`
+                },
+                zhangbojun: {
+                    progressive: `作为学者的你，始终站在思想的前沿，用理性的声音呼唤着社会的进步。${currentRole.name}的积极倡导，体现了知识分子的社会担当与历史责任感。`,
+                    cautious: `在政治漩涡中，你保持着学者的独立与冷静，用深思熟虑的态度面对每一个选择。${currentRole.name}的谨慎，是对学术尊严的坚守与维护。`,
+                    practical: `你将理论与实践相结合，用务实的精神探索着国家的发展道路。${currentRole.name}的每一次思考，都为中国的现代化进程提供了宝贵的智慧。`,
+                    radical: `你以彻底的批判精神和坚定的改革信念，挑战着旧的思想体系。${currentRole.name}的激进，是知识分子对真理的执着追求与勇敢探索。`,
+                    balanced: `在多元的思想交锋中，你保持着开放的心态和理性的判断。${currentRole.name}的平衡之道，正是那个时代最需要的思想引领与智慧支撑。`
+                },
+                liudayong: {
+                    progressive: `作为解放军战士的你，始终冲锋在前，用鲜血和生命捍卫着国家的独立与尊严。${currentRole.name}的勇敢选择，展现了革命军人的忠诚与担当。`,
+                    cautious: `在战斗中，你保持着冷静与警惕，用智慧和策略取得了一次又一次的胜利。${currentRole.name}的谨慎，是对战友生命的负责与对胜利的坚定追求。`,
+                    practical: `你始终关注着战场的实际情况，用务实的战术和灵活的策略应对各种挑战。${currentRole.name}的每一次决策，都体现了优秀指挥员的智慧与勇气。`,
+                    radical: `你以无畏的勇气和彻底的牺牲精神，投身于解放祖国的伟大事业。${currentRole.name}的激进，是革命军人对使命的忠诚与对胜利的渴望。`,
+                    balanced: `在战争与和平的考验中，你用平衡的心态面对每一次选择。${currentRole.name}的选择，展现了革命军人的智慧与担当，成为那个时代最可爱的人。`
+                },
+                agnes: {
+                    progressive: `作为外国记者的你，始终站在正义的一边，用客观的笔触记录着中国的历史变迁。${currentRole.name}的积极报道，让世界看到了一个真实的中国。`,
+                    cautious: `在复杂的政治环境中，你保持着记者的专业与冷静，用客观的态度报道着每一个事件。${currentRole.name}的谨慎，是对新闻真实性的坚守与维护。`,
+                    practical: `你始终关注着中国人民的实际生活，用务实的视角展现着时代的变迁。${currentRole.name}的每一篇报道，都为世界了解中国提供了宝贵的窗口。`,
+                    radical: `你以尖锐的笔触和彻底的批判精神，揭露着社会的不公与黑暗。${currentRole.name}的激进，是记者对真相的执着追求与对正义的勇敢捍卫。`,
+                    balanced: `在多元的文化冲突中，你保持着开放的心态和平衡的视角。${currentRole.name}的报道，展现了一个外国记者的专业素养与人文关怀，成为连接中西的桥梁。`
+                }
+            };
+            
+            return statements[roleId][pattern];
+        }
+        
+        // 显示结局
+        function showEnding() {
+            // 添加过渡效果
+            const historyEvents = document.getElementById('history-events');
+            const endingPage = document.getElementById('ending-page');
+            
+            // 为北大青年角色设置结局页面的固定背景图片
+            if (currentRole.id === 'limingyuan') {
+                // 添加北大青年结局页面的CSS类
+                endingPage.classList.add('limingyuan-ending');
+            } else {
+                // 移除北大青年结局页面的CSS类（如果存在）
+                endingPage.classList.remove('limingyuan-ending');
+            }
+            
+            historyEvents.classList.add('page-transitioning-out');
+            
+            // 等待过渡动画完成后再切换页面
+            setTimeout(() => {
+                historyEvents.classList.remove('active');
+                historyEvents.classList.remove('page-transitioning-out');
+                endingPage.classList.add('active');
+            }, 400);
+            
+            // 隐藏时间线导航
+            const timelineNav = document.querySelector('.timeline-nav');
+            if (timelineNav) {
+                timelineNav.style.display = 'none';
+            }
+            
+            // 获取当前角色的结局内容
+            const roleEnding = currentRole.endingContent;
+            
+            // 分析用户选择模式并生成个性化语句
+            const choiceAnalysis = analyzeUserChoices();
+            const personalizedStatement = generatePersonalizedStatement(choiceAnalysis);
+            
+            // 更新结局页面的内容
+            const endingContent = document.querySelector('.ending-content');
+            endingContent.innerHTML = `
+                <h2>${roleEnding.title}</h2>
+                <p>${roleEnding.content}</p>
+                <p class="personalized-statement">${personalizedStatement}</p>
+                <p>历史没有"如果"，只有"现实"。</p>
+                <p>1945-1949 年间，数千万中国人在战火与希望中做出自己的选择……</p>
+                <p>愿你在体验中，看到历史的复杂，也看到人的温度。</p>
+            `;
+            
+            // 生成参考文献
+            const referencesList = document.getElementById('references-list');
+            referencesList.innerHTML = '';
+            references.forEach(ref => {
+                const li = document.createElement('li');
+                li.textContent = ref;
+                referencesList.appendChild(li);
+            });
+        }
+
+        // 返回角色选择
+        function goBackToRoleSelection() {
+            // 添加过渡效果
+            const activePages = document.querySelectorAll('.role-selection.active, .history-events.active, .ending-page.active');
+            const roleSelection = document.getElementById('role-selection');
+            
+            activePages.forEach(page => {
+                page.classList.add('page-transitioning-out');
+            });
+            
+            // 等待过渡动画完成后再切换页面
+            setTimeout(() => {
+                activePages.forEach(page => {
+                    page.classList.remove('active');
+                    page.classList.remove('page-transitioning-out');
+                });
+                roleSelection.classList.add('active');
+                
+                currentEventIndex = 0;
+                currentRole = null;
+                userChoices = []; // 重置用户选择数组
+                
+                // 隐藏时间线导航
+                const timelineNav = document.querySelector('.timeline-nav');
+                if (timelineNav) {
+                    timelineNav.style.display = 'none';
+                }
+                
+                // 重新生成角色卡片，应用新的动画和交互效果
+                setTimeout(() => {
+                    generateRoleCards();
+                }, 100);
+            }, 400);
+        }
+
+        // 绑定角色切换事件
+        function bindRoleChangeEvents() {
+            const changeRoleBtn = document.getElementById('change-role-btn-during');
+            if (changeRoleBtn) {
+                changeRoleBtn.addEventListener('click', goBackToRoleSelection);
+            }
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            generateRoleCards();
+            document.getElementById('change-role-btn').addEventListener('click', goBackToRoleSelection);
+            bindRoleChangeEvents(); // 初始绑定事件
+            
+            // 音乐控制初始化
+            const musicControl = document.getElementById('music-control');
+            const bgMusic = document.getElementById('bg-music');
+            
+            // 默认自动播放音乐
+            bgMusic.muted = false;
+            bgMusic.play().catch(error => {
+                console.log('页面加载时自动播放失败（可能受浏览器策略限制）:', error);
+            });
+            
+            // 页面交互时自动播放音乐
+            function autoPlayMusic() {
+                bgMusic.play().catch(error => {
+                    console.log('交互时自动播放失败:', error);
+                });
+                // 移除事件监听
+                document.removeEventListener('click', autoPlayMusic);
+                document.removeEventListener('touchstart', autoPlayMusic);
+            }
+            
+            // 添加页面交互事件监听
+            document.addEventListener('click', autoPlayMusic);
+            document.addEventListener('touchstart', autoPlayMusic);
+            
+            musicControl.addEventListener('click', () => {
+                if (bgMusic.muted) {
+                    // 播放音乐
+                    bgMusic.muted = false;
+                    bgMusic.play().catch(error => {
+                        console.error('播放音乐失败:', error);
+                    });
+                    musicControl.classList.remove('music-paused');
+                } else {
+                    // 暂停音乐
+                    bgMusic.muted = true;
+                    musicControl.classList.add('music-paused');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>

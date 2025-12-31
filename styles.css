@@ -1,0 +1,692 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background-color: #D7C5A4;
+    color: #3A2A1D;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 背景水印已移除 */
+.watermark {
+    display: none;
+}
+
+/* 音效控制 */
+.audio-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    background-color: rgba(215, 197, 164, 0.9);
+    padding: 10px 15px;
+    border-radius: 25px;
+    box-shadow: 0 2px 10px rgba(58, 42, 29, 0.1);
+}
+
+.audio-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.audio-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #1F3A5F;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.audio-label {
+    margin-left: 10px;
+    font-size: 14px;
+    color: #3A2A1D;
+}
+
+.audio-text-btn {
+    margin-left: 15px;
+    padding: 5px 10px;
+    background-color: #3A2A1D;
+    color: #D7C5A4;
+    border: none;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.audio-text-btn:hover {
+    background-color: #1F3A5F;
+}
+
+/* 主容器 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 标题区域 */
+.header {
+    text-align: center;
+    padding: 40px 0;
+    margin-bottom: 40px;
+}
+
+.title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 3rem;
+    color: #1F3A5F;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(58, 42, 29, 0.1);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #3A2A1D;
+    opacity: 0.8;
+}
+
+/* 通用部分样式 */
+.section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2rem;
+    color: #1F3A5F;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* 角色选择界面 */
+.role-selection {
+    display: none;
+}
+
+.role-selection.active {
+    display: block;
+}
+
+.roles-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.role-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(58, 42, 29, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(58, 42, 29, 0.15);
+}
+
+.role-card:hover .role-avatar {
+    animation: roleHover 10s ease-in-out;
+}
+
+@keyframes roleHover {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.05) rotate(-2deg); }
+    75% { transform: scale(1.05) rotate(2deg); }
+}
+
+.role-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    background-color: #f0f0f0;
+    background-size: cover;
+    background-position: center;
+    border: 3px solid #1F3A5F;
+    transition: all 0.3s ease;
+}
+
+.role-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.5rem;
+    color: #1F3A5F;
+    margin-bottom: 5px;
+}
+
+.role-identity {
+    font-size: 1rem;
+    color: #3A2A1D;
+    margin-bottom: 15px;
+}
+
+.role-background {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.95rem;
+    color: #3A2A1D;
+    margin-bottom: 15px;
+    line-height: 1.5;
+    padding: 10px;
+    background-color: rgba(31, 58, 95, 0.05);
+    border-left: 3px solid #1F3A5F;
+    text-align: left;
+}
+
+.role-details {
+    font-size: 0.9rem;
+    color: #3A2A1D;
+    opacity: 0.8;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.role-source {
+    font-size: 0.8rem;
+    color: #666;
+    font-style: italic;
+    text-align: left;
+}
+
+/* 历史事件界面 */
+.history-events {
+    display: none;
+}
+
+.history-events.active {
+    display: block;
+}
+
+/* 时间线 */
+.timeline {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    background-color: #1F3A5F;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -3px;
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    background-color: inherit;
+    width: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover {
+    transform: scale(1.02);
+}
+
+.timeline-item.left {
+    left: 0;
+}
+
+.timeline-item.right {
+    left: 50%;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    right: -12px;
+    background-color: white;
+    border: 4px solid #1F3A5F;
+    top: 15px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item.right::after {
+    left: -12px;
+}
+
+.timeline-content {
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    position: relative;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(58, 42, 29, 0.1);
+}
+
+.timeline-date {
+    font-weight: bold;
+    color: #1F3A5F;
+    margin-bottom: 5px;
+}
+
+.timeline-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.2rem;
+    color: #3A2A1D;
+}
+
+/* 当前事件显示 */
+.current-event {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(58, 42, 29, 0.1);
+    margin-bottom: 30px;
+}
+
+.event-header {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.back-button {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 8px 15px;
+    background-color: #3A2A1D;
+    color: #D7C5A4;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Noto Sans SC', sans-serif;
+}
+
+.back-button:hover {
+    background-color: #1F3A5F;
+    transform: translateX(-5px);
+}
+
+.event-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2rem;
+    color: #1F3A5F;
+    margin-bottom: 10px;
+}
+
+.event-date {
+    font-size: 1.2rem;
+    color: #3A2A1D;
+    opacity: 0.8;
+}
+
+/* 历史切片 */
+.history-slice {
+    background-color: rgba(31, 58, 95, 0.05);
+    border-left: 4px solid #1F3A5F;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 5px;
+}
+
+.history-slice-text {
+    font-size: 1.1rem;
+    color: #3A2A1D;
+    line-height: 1.8;
+}
+
+/* 选项容器 */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.option-card {
+    background-color: rgba(215, 197, 164, 0.3);
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.option-card:hover {
+    background-color: rgba(215, 197, 164, 0.5);
+    border-color: #1F3A5F;
+    transform: translateX(5px);
+}
+
+.option-text {
+    font-size: 1.1rem;
+    color: #3A2A1D;
+    margin-bottom: 10px;
+}
+
+.option-source {
+    font-size: 0.8rem;
+    color: #666;
+    font-style: italic;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.option-source:hover {
+    color: #1F3A5F;
+}
+
+/* 结果对比面板 */
+.result-panel {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(58, 42, 29, 0.2);
+    margin-top: 30px;
+    display: none;
+}
+
+.result-panel.active {
+    display: block;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #D7C5A4;
+}
+
+.result-header h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.5rem;
+    color: #1F3A5F;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background-color: #f0f0f0;
+    color: #3A2A1D;
+}
+
+.result-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.result-section h4 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.2rem;
+    color: #1F3A5F;
+    margin-bottom: 10px;
+}
+
+.result-text {
+    font-size: 1.1rem;
+    color: #3A2A1D;
+    line-height: 1.8;
+}
+
+/* 模态框 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.9);
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 10px;
+    position: relative;
+}
+
+.close-modal {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.5rem;
+    color: #1F3A5F;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal-image-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-description {
+    font-size: 1rem;
+    color: #3A2A1D;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* 页脚 */
+.footer {
+    background-color: rgba(31, 58, 95, 0.9);
+    color: #D7C5A4;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+.references {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.references h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.reference-list {
+    list-style-type: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+}
+
+.reference-list li {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* 移动端适配 */
+@media screen and (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .roles-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .role-card {
+        margin-bottom: 20px;
+    }
+    
+    /* 时间线移动端适配 */
+    .timeline::after {
+        left: 31px;
+    }
+    
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+    
+    .timeline-item.right {
+        left: 0%;
+    }
+    
+    .timeline-item::after {
+        left: 18px;
+    }
+    
+    .result-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .option-card {
+        padding: 15px;
+    }
+    
+    .current-event {
+        padding: 20px;
+    }
+    
+    .event-title {
+        font-size: 1.5rem;
+    }
+    
+    .audio-control {
+        top: 10px;
+        right: 10px;
+        padding: 8px 12px;
+    }
+    
+    .reference-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+    }
+    
+    .event-title {
+        font-size: 1.3rem;
+    }
+    
+    .history-slice-text {
+        font-size: 1rem;
+    }
+    
+    .option-text {
+        font-size: 1rem;
+    }
+}
